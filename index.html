@@ -37,6 +37,11 @@
   .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise .9s var(--ease) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
+  .open{margin-top:36px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#3d9a5b;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(61,154,91,.16)}}
+  .reel{display:inline-block;margin-top:12px;border-bottom:1px solid currentColor}
+
   /* sections */
   section{padding:90px 0;border-top:1px solid var(--rule)}
   .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:46px}
@@ -98,12 +103,13 @@
 
 <header class="nav"><div class="wrap">
   <a href="#top" class="name">Roz Vasquez</a>
-  <nav class="mono"><a href="#books">Books</a><a href="#film">Film</a><a href="#video">Video</a><a href="#about">About</a></nav>
+  <nav class="mono"><a href="#books">Books</a><a href="#film">Film</a><a href="#video">Video</a><a href="#social">Social</a><a href="#about">About</a></nav>
 </div></header>
 
 <main id="top">
 <div class="wrap hero">
   <h1 class="split">Hi, I’m Roz, a <em>graphic designer</em> and <em>video editor</em> who turns ideas into visuals worth watching.</h1>
+  <p class="open"><span class="dot"></span>Open for opportunities</p>
 </div>
 
 <!-- I. BOOK DESIGN -->
@@ -134,12 +140,12 @@
     <article class="card rv" id="f1">
       <div class="img"><div class="ph mono">Lado poster</div></div>
       <div class="cap"><h3>Lado</h3></div>
-      <p>[Your role and one line about the film.]</p>
+      <p>Poster design · Best Film</p>
     </article>
     <article class="card rv" id="f2">
       <div class="img"><div class="ph mono">Pahina poster</div></div>
       <div class="cap"><h3>Pahina</h3></div>
-      <p>[Your role and one line about the film.]</p>
+      <p>Poster design · Best Film</p>
     </article>
   </div>
 </div></section>
@@ -166,15 +172,26 @@
   </div>
 </div></section>
 
-<!-- IV. ABOUT -->
+<!-- IV. SOCIAL -->
+<section id="social"><div class="wrap">
+  <div class="sec-head rv"><span class="num">IV.</span><h2>RJP GEMS</h2></div>
+  <p class="intro rv">I reached out to creators by email and got them to feature the brand in their Reels.</p>
+  <ul class="index">
+    <li class="rv"><a href="https://www.instagram.com/p/DYq5CNVugEF/" target="_blank" rel="noopener"><span class="t">Creator Reel no. 1</span><span class="lead"></span></a></li>
+    <li class="rv"><a href="https://www.instagram.com/p/DbizAbXKrr7/" target="_blank" rel="noopener"><span class="t">Creator Reel no. 2</span><span class="lead"></span></a></li>
+  </ul>
+  <p class="rv"><a class="reel anim" href="https://www.instagram.com/rjpgems/" target="_blank" rel="noopener">@rjpgems on Instagram</a></p>
+</div></section>
+
+<!-- V. ABOUT -->
 <section id="about"><div class="wrap">
-  <div class="sec-head rv"><span class="num">IV.</span><h2>About</h2></div>
+  <div class="sec-head rv"><span class="num">V.</span><h2>About</h2></div>
   <div class="about">
-    <div class="bio rv"><p>Hi, I’m Roz. I’m a graphic designer and video editor. I like turning a rough idea into something clear, polished and a little bit unexpected, whether it’s a book spread, a film trailer or a thirty-second ad. Want to make something together? Say hi.</p></div>
+    <div class="bio rv"><p>I’m a video editor who shapes raw footage into polished, engaging stories, especially short-form videos like Reels. I’ve edited student-led film projects and marketing campaigns, working with teams from the creative brief through to the final cut. I handle cutting, transitions, motion graphics, text overlays, color grading and audio mixing in DaVinci Resolve and Adobe Premiere Pro, with the audience and the platform always in mind.</p></div>
     <ul class="facts mono rv">
-      <li><span>Disciplines</span><span>Graphic design, video editing, book design</span></li>
-      <li><span>Tools</span><span>Photoshop, ChatGPT, Seedream</span></li>
-      <li><span>Based in</span><span>Philippines</span></li>
+      <li><span>Disciplines</span><span>Video editing, graphic design, book design</span></li>
+      <li><span>Tools</span><span>DaVinci Resolve, Premiere Pro, Photoshop</span></li>
+      <li><span>Based in</span><span>Daet, Camarines Norte, Philippines</span></li>
       <li><span>Contact</span><span><a class="anim" href="mailto:you@example.com">you@example.com</a></span></li>
     </ul>
   </div>
