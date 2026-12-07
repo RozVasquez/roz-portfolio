@@ -372,3 +372,14 @@
   .cta:hover span{transform:translateX(4px)}
   .cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .hi-t .hi-l{margin-bottom:18px}
+  @media(max-width:800px){
+    .scene{position:static;width:100%;margin:36px 0 0;opacity:.4;order:9}
+    .hero{display:flex;flex-direction:column}
+    .hero .scene{order:10}
+  }
+  @media(max-width:600px){
+    .nav .wrap{gap:10px}
+    .nav .name{white-space:nowrap;font-size:.95rem}
+    .nav nav{gap:10px;font-size:.62rem;flex-wrap:nowrap}
+    .tt-btn{padding:2px 7px;margin-left:0;font-size:.6rem}
+  }
