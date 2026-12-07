@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Roz Vasquez</title>
+<meta name="description" content="Selected work by Roz Vasquez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="/" class="name">Roz Vasquez</a>
+  <nav class="mono"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div class="wrap page-head" style="padding-bottom:20px">
+  <span class="crumb mono"><a href="/#work">Work</a> / <a id="cl" href="#"></a> / <span id="cr"></span></span>
+  <h1 id="it" class="rv"></h1><span class="badge-l" id="ib"></span>
+  <p id="id" class="rv"></p>
+</div>
+<section class="pad" style="border-top:0;padding-top:30px"><div class="wrap">
+  <div id="media"></div>
+  <div class="links" id="links"></div>
+  <div class="pager"><a id="pv" href="#"></a><a id="nx" href="#"></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><a class="anim" href="#" data-mail>Email me</a></footer>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+<script>
+const parts = location.pathname.split('/').filter(Boolean);
+const cat = CATS.find(c => c.slug === parts[1]);
+const idx = cat ? cat.items.findIndex(i => i.slug === parts[2]) : -1;
+if (idx < 0) { location.replace(cat ? '/work/' + cat.slug : '/'); } else {
+  const it = cat.items[idx];
+  document.title = it.title + ' — Roz Vasquez';
+  const cl = document.getElementById('cl'); cl.href = '/work/' + cat.slug; cl.textContent = cat.title;
+  document.getElementById('cr').textContent = it.title;
+  document.getElementById('it').textContent = it.title;
+  document.getElementById('ib').textContent = it.badge || '';
+  document.getElementById('id').textContent = it.desc || '';
+  if (!it.desc) document.getElementById('id').remove();
+  const host = document.getElementById('media');
+  const imgs = it.media.filter(m => m.t === 'img');
+  if (imgs.length) host.append(gallery(imgs, it.title));
+  it.media.filter(m => m.t === 'vid').forEach((m, i) => host.append(videoBox(m.id, it.title + (i ? ' ' + (i + 1) : ''))));
+  it.links.forEach(([t, u]) => { const a = el('a', 'reel anim', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.getElementById('links').append(a); });
+  const pv = document.getElementById('pv'), nx = document.getElementById('nx');
+  const p = cat.items[idx - 1], n = cat.items[idx + 1];
+  if (p) { pv.href = '/work/' + cat.slug + '/' + p.slug; pv.textContent = '← ' + p.title; } else { pv.href = '/work/' + cat.slug; pv.textContent = '← ' + cat.title; }
+  if (n) { nx.href = '/work/' + cat.slug + '/' + n.slug; nx.textContent = n.title + ' →'; } else { nx.href = '/work/' + cat.slug; nx.textContent = 'Back to ' + cat.title; }
+  finishPage();
+}
+</script>
+</body>
+</html>

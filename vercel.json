@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/work/:cat/:item",
+      "destination": "/item.html"
+    },
+    {
+      "source": "/work/:cat",
+      "destination": "/category.html"
+    }
+  ]
+}

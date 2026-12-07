@@ -8,192 +8,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#f6f3ec; --paper-2:#eeeae0; --ink:#1c1a17; --muted:#77716a; --rule:#d9d3c7; --accent:#b4482f;
-    --serif:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-    --ease:cubic-bezier(.22,.61,.36,1);
-  }
-  @view-transition{navigation:auto}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-  .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
-
-  /* nav */
-  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid transparent;transition:border-color .3s}
-  .nav.scrolled{border-color:var(--rule)}
-  .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
-  .nav .name{font-family:var(--serif);font-size:1.1rem;font-style:italic}
-  .nav nav{display:flex;gap:26px}
-
-  /* hero */
-  .hero{padding-top:16vh;padding-bottom:10vh}
-  .hero h1{font-weight:300;font-size:clamp(2.4rem,6.2vw,5.4rem);line-height:1.02;letter-spacing:-.02em;max-width:16ch}
-  .hero h1 em{font-style:italic;color:var(--accent)}
-  .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise .9s var(--ease) forwards}
-  @keyframes rise{to{opacity:1;transform:none}}
-
-  .open{margin-top:36px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#3d9a5b;animation:pulse 2.4s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(61,154,91,.16)}}
-  .btn{display:inline-block;margin-top:22px;padding:13px 28px;border:1px solid var(--ink);border-radius:999px;font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;transition:background .3s,color .3s}
-  .btn:hover{background:var(--ink);color:var(--paper)}
-  .reel{display:inline-block;margin-top:12px;border-bottom:1px solid currentColor}
-
-  /* sections */
-  section{padding:90px 0;border-top:1px solid var(--rule)}
-  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:46px}
-  .sec-head .num{font-style:italic;color:var(--accent);font-size:1.6rem}
-  .sec-head h2{font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.01em}
-  .sec-head .count{margin-left:auto;color:var(--muted)}
-
-  /* text index with dotted leaders */
-  .intro{font-size:1.3rem;font-weight:300;max-width:44ch;margin:-14px 0 40px;color:var(--muted)}
-  .index{list-style:none;margin-bottom:56px}
-  .index li{border-bottom:1px solid var(--rule)}
-  .index a{display:flex;align-items:baseline;gap:14px;padding:14px 0;transition:color .25s}
-  .index .t{font-size:1.3rem;transition:transform .35s var(--ease)}
-  .index .lead{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-5px);opacity:.6}
-  .index .tags,.index .yr{color:var(--muted)}
-  .index a:hover{color:var(--accent)}
-  .index a:hover .t{transform:translateX(10px)}
-
-  /* cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:40px 32px}
-  .card .img{aspect-ratio:4/5;background:var(--paper-2);overflow:hidden;position:relative}
-  .card.wide .img{aspect-ratio:16/10}
-  .card .img > *{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-  .card .ph{display:flex;align-items:center;justify-content:center;color:var(--muted)}
-  .card:hover .img > *{transform:scale(1.04)}
-  .card .cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
-  .card h3{font-weight:400;font-size:1.25rem}
-  .card p{color:var(--muted);font-size:.98rem;margin-top:6px;max-width:48ch}
-  .card .tools{margin-top:10px;color:var(--muted)}
-  .card iframe{border:0}
-
-  /* about */
-  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:64px}
-  .about .bio p{font-size:1.35rem;font-weight:300;line-height:1.45}
-  .facts{list-style:none}
-  .facts li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
-  .facts li span:first-child{width:110px;color:var(--muted)}
-
-  /* contact + footer */
-  .contact h2{font-weight:300;font-size:clamp(2.2rem,5.5vw,4.4rem);letter-spacing:-.02em;line-height:1.05}
-  .contact a.big{display:inline-block;margin-top:28px;font-style:italic;font-size:clamp(1.4rem,3vw,2.2rem);border-bottom:1px solid currentColor}
-  footer{padding:30px 0 40px;border-top:1px solid var(--rule);color:var(--muted)}
-  footer .wrap{display:flex;justify-content:space-between}
-
-  /* animated links: letters slide up on hover (built by JS) */
-  .lk{display:inline-flex;overflow:hidden;vertical-align:bottom}
-  .lk .ch{display:inline-block;white-space:pre;transition:transform .45s var(--ease);text-shadow:0 1.3em 0 currentColor}
-  .lk:hover .ch{transform:translateY(-1.3em)}
-
-  /* scroll reveal */
-  .reveal-on .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-  .reveal-on .rv.in{opacity:1;transform:none}
-
-  @media (max-width:800px){.about{grid-template-columns:1fr;gap:36px}.nav nav{gap:16px}.index .tags{display:none}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w{opacity:1;transform:none}}
-
-  /* media */
-  .proj{margin-bottom:72px}
-  .proj-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;align-items:baseline;margin-bottom:8px}
-  .proj-head h3{font-weight:400;font-size:1.6rem;letter-spacing:-.01em}
-  .proj-head .badge{color:var(--accent);font-style:italic;font-size:1rem}
-  .proj > p{color:var(--muted);max-width:60ch;margin-bottom:22px}
-  .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-  .media.vids{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-  .m{position:relative;background:var(--paper-2);overflow:hidden;cursor:pointer;aspect-ratio:4/5;border:0;padding:0;width:100%;display:block}
-  .m.v{aspect-ratio:16/9}
-  .m.w{aspect-ratio:16/10}
-  .m[hidden],.more[hidden]{display:none}
-  .m img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-  .m:hover img{transform:scale(1.04)}
-  .m iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .m .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(246,243,236,.92);display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease)}
-  .m .play::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--ink);margin-left:4px}
-  .m:hover .play{transform:scale(1.1)}
-  .badge-s{margin-left:auto;color:var(--accent);font-style:italic}
-  .more{margin-top:16px;display:inline-block;border-bottom:1px solid currentColor;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;font:inherit;color:var(--ink)}
-  .lb{position:fixed;inset:0;background:rgba(246,243,236,.97);z-index:50;display:none;align-items:center;justify-content:center}
-  .lb.on{display:flex}
-  .lb img{max-width:90vw;max-height:84vh;object-fit:contain}
-  .lb button{position:absolute;background:none;border:0;font:inherit;font-size:1.1rem;cursor:pointer;color:var(--ink);padding:18px}
-  .lb .x{top:6px;right:10px}.lb .pv{left:6px;top:50%}.lb .nx{right:6px;top:50%}
-  .lb .cnt{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--muted)}
-  .xp{list-style:none}
-  .xp li{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--rule)}
-  .xp .when{color:var(--muted)}
-  .xp h4{font-weight:400;font-size:1.2rem}
-  .xp p{color:var(--muted);font-size:.98rem;max-width:62ch;margin-top:4px}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}
-  .cols h3{font-weight:400;font-size:1.3rem;margin-bottom:14px}
-  .cols ul{list-style:none}
-  .cols li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:1rem}
-  .cols li small{display:block;color:var(--muted);font-size:.88rem}
-  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .skills span{border:1px solid var(--rule);padding:5px 12px;border-radius:999px;font-size:.9rem;background:#fff}
-  @media(max-width:800px){.xp li{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-
 <header class="nav"><div class="wrap">
-  <a href="#top" class="name">Roz Vasquez</a>
-  <nav class="mono"><a href="#books">Books</a><a href="#film">Film</a><a href="#video">Video</a><a href="#rjp">RJP GEMS</a><a href="#brand">Branding</a><a href="#about">About</a></nav>
+  <a href="/" class="name">Roz Vasquez</a>
+  <nav class="mono"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
 <div class="wrap hero">
   <h1 class="split">I’m Roz, a <em>video editor</em> and <em>graphic designer</em> who turns B2B products and services into clear, polished content.</h1>
   <p class="open"><span class="dot"></span>Open for opportunities</p>
-  <a class="btn anim" href="mailto:EMAIL_HERE">Email me</a>
+  <a class="btn anim" href="#" data-mail>Email me</a>
 </div>
 
-<section id="books"><div class="wrap">
-  <div class="sec-head rv"><span class="num">I.</span><h2>Book design</h2></div>
-  <p class="intro rv">At Tell My Tale, I design personalized children’s books and spread templates, blending AI artwork with hand finishing in Photoshop.</p>
-  <div id="books-list"></div>
-</div></section>
-
-<section id="film"><div class="wrap">
-  <div class="sec-head rv"><span class="num">II.</span><h2>Filmmaking</h2></div>
-  <p class="intro rv">I edit short films from raw footage to final cut, and design the posters that go with them.</p>
-  <div id="film-list"></div>
-</div></section>
-
-<section id="video"><div class="wrap">
-  <div class="sec-head rv"><span class="num">III.</span><h2>Freelance videos</h2></div>
-  <p class="intro rv">Short, direct-response video ads that explain a product clearly and drive action.</p>
-  <div id="video-list"></div>
-</div></section>
-
-<section id="rjp"><div class="wrap">
-  <div class="sec-head rv"><span class="num">IV.</span><h2>RJP GEMS</h2><span class="badge-s">Since 2025</span></div>
-  <p class="intro rv">Social and paid ad videos, promo graphics and creator outreach that put a brand in front of its audience.</p>
-  <div id="rjp-list"></div>
-  <p class="rv"><a class="reel anim" href="https://www.instagram.com/rjpgems/" target="_blank" rel="noopener">@rjpgems on Instagram</a></p>
-</div></section>
-
-<section id="brand"><div class="wrap">
-  <div class="sec-head rv"><span class="num">V.</span><h2>Branding</h2></div>
-  <p class="intro rv">Logos and identity work that give small businesses a clear, consistent look.</p>
-  <div id="brand-list"></div>
+<section id="work"><div class="wrap">
+  <div class="sec-head rv"><h2>Work</h2></div>
+  <div id="work-list"></div>
 </div></section>
 
 <section id="about"><div class="wrap">
-  <div class="sec-head rv"><span class="num">VI.</span><h2>About</h2></div>
+  <div class="sec-head rv"><h2>About</h2></div>
   <div class="about">
     <div class="bio rv"><p>I’m a video editor who shapes raw footage into polished, engaging stories, especially short-form videos like Reels. I’ve edited student-led film projects and marketing campaigns, working with teams from the creative brief through to the final cut. I handle cutting, transitions, motion graphics, text overlays, color grading and audio mixing in DaVinci Resolve and Adobe Premiere Pro, always with the audience and the platform in mind.</p></div>
     <ul class="facts mono rv">
       <li><span>Disciplines</span><span>Video editing, graphic design, book design</span></li>
       <li><span>Tools</span><span>DaVinci Resolve, Premiere Pro, Photoshop, Canva, Figma, CapCut</span></li>
       <li><span>Based in</span><span>Daet, Camarines Norte, Philippines</span></li>
+      <li><span>AI tools</span><span>ChatGPT, Seedream, ElevenLabs, prompt engineering</span></li>
       <li><span>Languages</span><span>Tagalog, English</span></li>
     </ul>
   </div>
@@ -242,123 +85,17 @@
 
 <section id="contact" class="contact"><div class="wrap">
   <h2 class="rv">Have a product or service to explain? Let’s talk.</h2>
-  <a class="big anim rv" href="mailto:EMAIL_HERE">Email me</a>
+  <a class="big anim rv" href="#" data-mail>Email me</a>
 </div></section>
 </main>
 
-<footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><a class="anim" href="#top">Back to top</a></div></footer>
-
-<div class="lb" id="lb"><button class="x mono">Close</button><button class="pv mono">Prev</button><img alt=""><button class="nx mono">Next</button><div class="cnt mono"></div></div>
-
+<footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><a class="anim" href="#" data-mail>Email me</a></footer>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
 <script>
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const IMG = (id,w=900) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
-const THUMB = id => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
-const PREV = id => `https://drive.google.com/file/d/${id}/preview`;
-
-// ---- content (Google Drive file ids) ----
-const book = (title, desc, cover, spreads, extra) => ({title, desc, imgs:[cover, ...spreads], shown:4, cls:''});
-const sp = ids => ids;
-const PROJECTS = {
- 'books-list': [
-  {title:'Brave Little Journey', badge:'Tell My Tale', desc:'A personalized children’s book: cover, dedication page and full-spread layouts.', shown:4, imgs:['1HqB_0682I_hrtDLirpxX1RmL3QATRkp-','1w4NdE4CF1PUdSVVMVLkwQPHsIgmZUzIY','1tQ5rpo_2V-U-K96mZtDPpp1eg2kcOBcw','1dcTH5OuA8g3BfvTAauRhxW2gJEcHERnc','1hpMrxB_rtohFn0mx9MIO2djQzh9oeFgZ','1bpJ1HUQZ_UsE47mY4M3diGg5EyBAuEs4','1c40vmljyr4ZBC53FZ758OiGOVS5SvX4t','1QFN1CIq8SFbyseR4tqKf0n6gVeJMJwzB','19oBVtG30qCB-mqASfICCytD5hp89zLhg','1nmSqmwVwZ-sLKI53qZF8LBF5QrO7vVji','1ak85nWlnH2mznmGIASCOnA7tsAVjGpKM','1OwLXA7H5JyIanBKb81pyCUEhPjc6HFWo','1ZXQXILfkNjNBVZT3wW7oI3RpRgFYj1PI','1w2OZuLM06kG4DFOcJI-QbbesWTDPSP84','1rAGl44Kzi3hh5JpL2gGcEmbdrLnrfGtm','1IDGjfRRFgUahBy1i4WPd7bF7UeNFo9Jf','1fxWYiFrdEsBHog1OitelRVVkAxZky1K4','10cmZ2tURNb1DFCTQ7RFhIBAZG6mJ-RQk','1eCSonT_GahYyRRk-RbnPIulSU4d_LMj8','1G1sO0QJAcbhAw7qkDppZeQptJdyGQSS3'],wide:[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]},
-  {title:'Magical Day as a Train Conductor', badge:'Tell My Tale', desc:'A personalized children’s book with cover, dedication and illustrated spreads.', shown:4, imgs:['1KfLyLlXa3qfyCEVw_1XyOs6QwrtHPtvo','19VqGfUPAtQqrtCYebYXtLjNETVF6h9cM','1O2Vkseq_5il7uS67s2_NxZ_18pkTE4nG','1qYWBzZDoELaFqRkb4-ls3EA_T6cFTXZF','14EO8HWNITVjwFah_WTvVnTvsA1Ofe55Y','1d5xGYt2gdFJW25gdzvoo4Wpfkp9jRShp','1PoiEPy3aetZIc20BdrepD_DnHh81A8aa','1LnelbUC2Mia8t3rC_j_TSW5kEyrpTqjJ','1mNSw5JZi6FSzwDFmE-f0K8l1bpqn-aUi','133qt7--o2ZXZ--I99QHZQDGjpbIHm2mA','15gHiY2_LMuyi9pgmjkt0PGg6y3sEtVgx','1GzBZojNPQo2VfeAaAI1KKLBjYWtaiPGF','1MlCDf-Bff8R7ZOJyJvCjQL-heQX8YZZ0','1ZbHhdd1pIL5KMq6EKj0Cqh8wgHKTKYHI','1zmz2TGGCwExYFJTbCqiWIHJ__7RWpahG','1B3pujKpKud1EAmwiToaWUPIkAAzZ383s','1IvaelF4p9AuUdQksrS31VD2dRUsdKkYP','1J1HfmH4t4QcVmH5q1AIu_PADhx-Zx9p3','1k9eVwHwHv_3R1MGp0xNI_YbdY3TFFi-j'],wide:[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]},
-  {title:'Learning to Fly', badge:'Tell My Tale', desc:'Book cover options and spreads for a personalized story.', shown:4, imgs:['1ifBXyNZIAowFgz7-sOzF3AZBHEpCq7-g','1HTMKkMn938BBTYD7tOwCeIJstfjvZhcf','1_Ilx_PZGwj6lM3BEaeMnp_AbRRcD6v66','1xjJRBFB12QSKXYQxwNxhEg_lr5uDdSHa'],wide:[1,2,3]}
- ],
- 'film-list': [
-  {title:'Lado', badge:'Best Film, Box Office · Bantayog Film Festival 2025', desc:'Poster, teaser artwork and a behind-the-scenes film for the award-winning short.', imgs:['1mVvr-5LTAavMlzYnnpn0yC2iPdLE6BVb','1CGpPriR23i8-haZEPVFranGPt30Af3Nc'], vids:['1GZVhmIm5O48ZMJPntj3UxCDZCKW1qX19'], wide:[1]},
-  {title:'Pahina', badge:'Best Film, Best Cinematography · 7th DOH Film Festival 2024', desc:'Poster and trailer for the award-winning short.', imgs:['1OYOuZVGh4VjNhaDK8AY0dna7wckFxq4r'], vids:['1u29vQr4s_ZlTBT6GcHmbjjz3o-GWKq98']}
- ],
- 'video-list': [
-  {title:'AI UGC and ad edits', desc:'Direct-response video ads, including an AI UGC ad for an apple cider vinegar product.', vids:['1tglwMwMHCgCL6DWvsQjPcTVHBVGpDXoR','19V5Xzc2Rs7_TN5Mfp5QxnX0P_u05Ick9','1Iq5i49dSmKQTyM2t1O5ON75aXkI8Qg7y','1-md9Ii2qSfY1V5avRVx9I_ChcY92opYL','1GrzhDwxus43ZyxS0gUi95QmdEbDj_jw5','1fzwzLyOOUjLOc1IFexcKrNnbSbd_Zuj3'], shownV:4}
- ],
- 'rjp-list': [
-  {title:'Creator outreach', desc:'I emailed creators and got them to feature the brand in their Reels.', vids:['1qs4gZ3SJIPYsExjpcHoB1-Me5QgxGekg','1dSfeK1HUrMpCdkADs8NG2DQg-yGBmPlh'], links:[['Reel 1 on Instagram','https://www.instagram.com/p/DYq5CNVugEF/'],['Reel 2 on Instagram','https://www.instagram.com/p/DbizAbXKrr7/']]},
-  {title:'Ads and social videos', desc:'Short-form ads and store-awareness videos for Facebook, Instagram and TikTok.', vids:['1Yf4vKXiU_pkUi4fY4Ksn-l583J-XgcLv','1GZf09Y4X5c4xWcSdhTgIfSTzzz5sdPd4','16x51RiW0q6a0RUDYn3r3fwy9R6KXqlLi','1vN2ZDqgghlQBF7jrHueeVHKX1hzuZhVi','1TP7wqqa-IvRKAwT0e__RPaPZw1FUKwtY','1j9G0dETqUMqM51SzNPKQRGuSfzZiFKn6','1j23eBUrRQOihrrVVBMQQXSg8csJLGmcp','1ojpEyDxXABoQvfRACRkx5fdS5QlcSu7h','1g802inL3geWUbCAHsUzQXGXuyI1FKsjU','1ru6HJXoywFkWm3GzLs89l5Dqd8bndklL','1FT50VgwKMnY_kkWYOjQ051MJj49Zc9NC','1i3avS9kw9DuRf1ohSaog01nQFdsTlFF3','1a2McVoX7S5gj8T_YQH5GAd1OoUe-h2YS','1c59pa61EqJ1nMHWkLBlv142iACwHBLvu','1VqajSZ_SZ_owGSY8ZpbjmZcwlMJOo2-2'], shownV:6},
-  {title:'Promo graphics', desc:'Posters and announcement graphics for the store.', shown:4, imgs:['1V3bU3CU6DKSca7M5ro9NMbae7cDKNR51','19er8JNmhH_lszjX19tRuVOocXrr87_Co','1GSWIYs656v9sypFS_2kZ_e8bWwLpGoJT','1eibiGABIaLB0x7vfW2eGAsoFABw7wLKe','1nNt8ofVm3xJkgNePU7ghEDDdvgqRaK61','16MOLeuR8x5-bmqqNQqgYfz93S88yASKB','1RFzd_-hVwG-gl7XU-b3hXyXAtj3gv8yY','1emHnvpa2STbDmOXutX1eFNPkA2Dx7Ijn','1H9NZFexKD512gkoCltulQp58YfrX-XG0']}
- ],
- 'brand-list': [
-  {title:'INKN Paper Printing Services', desc:'Logo and color variations.', imgs:['1RW2X0D1nI5jrefSjx8xh2hbEQdMpmYDD','1fsl6UJHt3GiXHglzNn0FIEW_t_9vCJEg','1zaiRqPM35O1DiVMnx4R5DVg6iJQr3OhN'], wide:[0,1,2]},
-  {title:'Reagan NY', desc:'Brand artwork.', imgs:['1UVNygO5uJpFygOvluOWXZVAsW12IzJGd'], wide:[0]}
- ]
-};
-
-// ---- lightbox ----
-const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCnt = lb.querySelector('.cnt');
-let set = [], at = 0;
-const show = i => { at = (i + set.length) % set.length; lbImg.src = IMG(set[at], 1800); lbCnt.textContent = (at + 1) + ' / ' + set.length; };
-const openLb = (ids, i) => { set = ids; show(i); lb.classList.add('on'); };
-lb.querySelector('.x').onclick = () => lb.classList.remove('on');
-lb.querySelector('.pv').onclick = () => show(at - 1);
-lb.querySelector('.nx').onclick = () => show(at + 1);
-lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
-addEventListener('keydown', e => { if (!lb.classList.contains('on')) return;
-  if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
-
-// ---- render ----
-const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
-function imgTile(p, i, extra) {
-  const b = el('button', 'm' + (extra ? ' ' + extra : '')); b.setAttribute('aria-label', p.title + ' image ' + (i + 1));
-  const im = new Image(); im.loading = 'lazy'; im.alt = p.title; im.src = IMG(p.imgs[i], 800); b.append(im);
-  b.onclick = () => openLb(p.imgs, i); return b;
-}
-function vidTile(id, title) {
-  const b = el('button', 'm v'); b.setAttribute('aria-label', 'Play ' + title);
-  const im = new Image(); im.loading = 'lazy'; im.alt = title; im.src = THUMB(id); b.append(im, el('span', 'play'));
-  b.onclick = () => { b.innerHTML = ''; const f = document.createElement('iframe'); f.src = PREV(id); f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; b.append(f); b.style.cursor = 'default'; b.onclick = null; };
-  return b;
-}
-for (const [host, list] of Object.entries(PROJECTS)) {
-  const root = document.getElementById(host);
-  list.forEach(p => {
-    const box = el('div', 'proj rv');
-    const h = el('div', 'proj-head'); h.append(el('h3', '', p.title)); if (p.badge) h.append(el('span', 'badge', p.badge));
-    box.append(h, el('p', '', p.desc));
-    if (p.vids) {
-      const g = el('div', 'media vids'); const lim = p.shownV || p.vids.length;
-      p.vids.forEach((id, i) => { const t = vidTile(id, p.title + ' video ' + (i + 1)); if (i >= lim) t.hidden = true; g.append(t); });
-      box.append(g);
-      if (p.vids.length > lim) { const m = el('button', 'more mono', 'Show all ' + p.vids.length + ' videos'); m.onclick = () => { g.querySelectorAll('[hidden]').forEach(t => t.hidden = false); m.remove(); }; box.append(m); }
-    }
-    if (p.imgs) {
-      const g = el('div', 'media'); if (p.vids) g.style.marginTop = '20px';
-      const lim = p.shown || p.imgs.length;
-      p.imgs.forEach((_, i) => { const t = imgTile(p, i, p.wide && p.wide.includes(i) ? 'w' : ''); if (i >= lim) t.hidden = true; g.append(t); });
-      box.append(g);
-      if (p.imgs.length > lim) { const m = el('button', 'more mono', 'View all ' + p.imgs.length + ' pages'); m.onclick = () => openLb(p.imgs, 0); box.append(m); }
-    }
-    if (p.links) { const l = el('p', '', ''); l.style.marginTop = '14px'; p.links.forEach(([t, u]) => { const a = el('a', 'reel', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.style.marginRight = '22px'; l.append(a); }); box.append(l); }
-    root.append(box);
-  });
-}
-
-// hero headline words rise in
-document.querySelectorAll('.split').forEach(elm => { let i = 0;
-  const wrap = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3) { const f = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) { f.append(part); return; }
-        const s = document.createElement('span'); s.className = 'w'; s.textContent = part; s.style.animationDelay = (120 + i++ * 55) + 'ms'; f.append(s); });
-      n.replaceWith(f); } else wrap(n); });
-  wrap(elm); });
-
-// scroll reveal
-if (!reduce && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('reveal-on');
-  const io = new IntersectionObserver(es => { let n = 0; es.forEach(e => { if (!e.isIntersecting) return;
-    e.target.style.transitionDelay = Math.min(n++, 6) * 80 + 'ms'; e.target.classList.add('in'); io.unobserve(e.target); }); }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.rv').forEach(e => io.observe(e));
-}
-
-// letter-roll links
-document.querySelectorAll('.nav nav a, a.anim').forEach(a => {
-  const txt = a.textContent; a.textContent = ''; a.setAttribute('aria-label', txt);
-  const box = document.createElement('span'); box.className = 'lk'; box.setAttribute('aria-hidden', 'true');
-  [...txt].forEach((c, i) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.transitionDelay = i * 18 + 'ms'; box.append(s); });
-  a.append(box); });
-
-const nav = document.querySelector('.nav');
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
-document.getElementById('yr').textContent = new Date().getFullYear();
+const list = document.getElementById('work-list');
+list.append(workRows(CATS.map(c => ({ title: c.title, slug: c.slug, preview: mediaThumb(c.items[0].cover) })), c => '/work/' + c.slug));
+finishPage();
 </script>
 </body>
 </html>

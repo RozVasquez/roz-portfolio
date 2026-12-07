@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Roz Vasquez</title>
+<meta name="description" content="Selected work by Roz Vasquez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="/" class="name">Roz Vasquez</a>
+  <nav class="mono"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div class="wrap page-head">
+  <span class="crumb mono"><a href="/#work">Work</a> / <span id="cr"></span></span>
+  <h1 id="ct" class="rv"></h1><span class="badge-l" id="cs"></span>
+  <p id="ci" class="rv"></p>
+</div>
+<section class="pad" style="border-top:0"><div class="wrap">
+  <div id="items"></div>
+  <p id="extra" class="rv" style="margin-top:36px"></p>
+  <div class="pager"><a href="/#work" class="anim">← All work</a><span></span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><a class="anim" href="#" data-mail>Email me</a></footer>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+<script>
+const slug = location.pathname.split('/').filter(Boolean)[1];
+const cat = CATS.find(c => c.slug === slug);
+if (!cat) { location.replace('/'); } else {
+  document.title = cat.title + ' — Roz Vasquez';
+  document.getElementById('cr').textContent = cat.title;
+  document.getElementById('ct').textContent = cat.title;
+  if (cat.since) document.getElementById('cs').textContent = cat.since;
+  document.getElementById('ci').textContent = cat.intro;
+  document.getElementById('items').append(workRows(cat.items.map(it => ({ title: it.title, slug: it.slug, preview: mediaThumb(it.cover) })), it => '/work/' + cat.slug + '/' + it.slug, true));
+  (cat.extra || []).forEach(([t, u]) => { const a = el('a', 'reel anim', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.getElementById('extra').append(a); });
+  finishPage();
+}
+</script>
+</body>
+</html>
