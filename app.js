@@ -48,7 +48,7 @@ window.gallery = (media, title) => {
   const ids = media.filter(m => m.t === 'img').map(m => m.id);
   const g = el('div', 'gallery');
   ids.forEach((id, i) => {
-    const f = el('figure', 'rv'); const im = new Image(); im.loading = 'lazy'; im.alt = title + ' ' + (i + 1); im.src = IMG(id, 1400);
+    const f = el('figure', 'rv'); const im = new Image(); im.alt = title + ' ' + (i + 1); im.src = IMG(id, 1400);
     im.onload = () => { const r = im.naturalWidth / im.naturalHeight; f.style.flex = `${r} 1 ${Math.round(r * 300)}px`; f.style.maxWidth = Math.round(r * 760) + 'px'; };
     f.append(im); f.onclick = () => openLb(ids, i); g.append(f);
   }); return g;
