@@ -33,11 +33,12 @@ def page(path,title,desc,body,theme=''):
 {fonts}
 <link rel="stylesheet" href="/site.css">
 {tfont}
+<script>try{{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}}catch(e){{}}</script>
 </head>
 <body class="{tcls}">
 <header class="nav"><div class="wrap">
   <a href="/" class="name">Roz Vasquez</a>
-  <nav class="mono">{navhtml}</nav>
+  <nav class="mono">{navhtml}<button class="tt-btn" id="tt" type="button" aria-label="Toggle dark mode">Dark</button></nav>
 </div></header>
 {body}
 <footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><span class="fl"><a class="anim" href="/resume" target="_blank" rel="noopener">Resume</a><a class="anim" href="https://www.linkedin.com/in/rozvasquez/" target="_blank" rel="noopener">LinkedIn</a><a class="anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></span></div></footer>

@@ -79,3 +79,9 @@ window.finishPage = () => {
 };
 
 finishPage();
+
+(function(){var b=document.getElementById('tt');if(!b)return;var r=document.documentElement;
+function lab(){b.textContent=r.getAttribute('data-theme')==='dark'?'Light':'Dark'}lab();
+b.addEventListener('click',function(){var d=r.getAttribute('data-theme')==='dark';
+if(d)r.removeAttribute('data-theme');else r.setAttribute('data-theme','dark');
+try{localStorage.setItem('theme',d?'light':'dark')}catch(e){}lab()})})();
