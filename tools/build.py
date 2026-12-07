@@ -19,7 +19,7 @@ def page(path,title,desc,body,theme=''):
         return f'<a href="{href}"{" class=on aria-current=page" if cur==key else ""}{extra}>{label}</a>'
     navhtml=na('home','/','Home')+na('work','/work','Work')+na('about','/about','About')+'<a href="/resume" target="_blank" rel="noopener">Resume</a>'+f'<a href="{MAIL}" target="_blank" rel="noopener noreferrer">Contact</a>'
     h=f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +33,7 @@ def page(path,title,desc,body,theme=''):
 {fonts}
 <link rel="stylesheet" href="/site.css">
 {tfont}
-<script>try{{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.removeAttribute("data-theme")}}catch(e){{}}</script>
 </head>
 <body class="{tcls}">
 <header class="nav"><div class="wrap">
