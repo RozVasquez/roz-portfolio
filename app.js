@@ -1,6 +1,6 @@
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const IMG = (id, w = 900) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+const IMG = (id, w = 900) => id.startsWith('/') ? id : `https://lh3.googleusercontent.com/d/${id}=w${w}`;
 const THUMB = id => `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
 const PREV = id => `https://drive.google.com/file/d/${id}/preview`;
 const mediaThumb = m => m.t === 'vid' ? THUMB(m.id) : IMG(m.id, 600);
