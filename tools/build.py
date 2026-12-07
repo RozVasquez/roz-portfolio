@@ -127,7 +127,7 @@ page('/','Roz Vasquez — Video Editor & Graphic Designer','Roz Vasquez — vide
     <div class="chips">
       <div class="cr"><span class="mono">What I do</span><ul><li>Video editing</li><li>Graphic design</li><li>Book design</li><li>Meta ads</li><li>Shopify</li></ul></div>
       <div class="cr"><span class="mono">Tools</span><ul><li>DaVinci Resolve</li><li>Premiere Pro</li><li>Photoshop</li><li>Canva</li><li>Figma</li></ul></div>
-      <div class="cr ai"><span class="mono">AI tools</span><ul><li>ChatGPT</li><li>Seedream</li><li>ElevenLabs</li></ul></div>
+      <div class="cr ai"><span class="mono">AI tools</span><ul><li>ChatGPT</li><li>Seedream</li></ul></div>
     </div>
   </div>
 </div></section>
