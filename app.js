@@ -26,9 +26,10 @@ const peek = el('div', 'peek', '<img alt="">'); document.body.append(peek);
 const peekImg = peek.querySelector('img');
 let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
 const loop = () => { px += (tx - px) * .18; py += (ty - py) * .18; peek.style.transform = `translate(${px}px,${py}px)`; raf = peek.classList.contains('on') ? requestAnimationFrame(loop) : 0; };
+const peekX = () => Math.min(innerWidth * .56, innerWidth - 340);
 window.bindPeek = root => root.querySelectorAll('[data-peek]').forEach(a => {
-  a.addEventListener('mouseenter', e => { peekImg.src = a.dataset.peek; tx = px = e.clientX + 28; ty = py = e.clientY - 60; peek.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop); });
-  a.addEventListener('mousemove', e => { tx = e.clientX + 28; ty = Math.min(e.clientY - 60, innerHeight - peek.offsetHeight - 16); });
+  a.addEventListener('mouseenter', e => { peekImg.src = a.dataset.peek; tx = px = peekX(); ty = py = e.clientY - 60; peek.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop); });
+  a.addEventListener('mousemove', e => { tx = peekX(); ty = Math.min(e.clientY - 60, innerHeight - peek.offsetHeight - 16); });
   a.addEventListener('mouseleave', () => peek.classList.remove('on'));
 });
 

@@ -144,8 +144,8 @@
   .work-list.sm .t{font-size:clamp(1.2rem,2.4vw,1.7rem)}
   .work-list.sm a{padding:15px 0}
   .rt{display:none}
-  .peek{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform;box-shadow:0 14px 40px rgba(28,26,23,.18);background:var(--paper-2)}
-  .peek.on{opacity:1}
+  .peek{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;clip-path:inset(50% 0 50% 0);transition:opacity .2s,clip-path .36s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 14px 40px rgba(28,26,23,.18);background:var(--paper-2)}
+  .peek.on{opacity:1;clip-path:inset(0)}
   .peek img{display:block;max-width:300px;max-height:340px;width:auto;height:auto}
   .page-head{padding:15vh 0 40px}
   .page-head h1{font-weight:300;font-size:clamp(2.2rem,5.4vw,4.4rem);letter-spacing:-.02em;line-height:1.05}
@@ -347,3 +347,16 @@
   .hi-h .rot .tt,.hi-h .rot .cur{position:static}
   .hi-h .rot .line{white-space:nowrap}
   .hi-h .rot .cur{display:inline}
+
+  .peek::before,.peek::after{content:"";position:absolute;top:0;bottom:0;width:12px;z-index:1;background:rgba(15,13,10,.78) repeating-linear-gradient(to bottom,transparent 0 7px,rgba(255,255,255,.85) 7px 15px,transparent 15px 22px) center/6px 100% no-repeat;transform:scaleY(0);transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+  .peek::before{left:0}.peek::after{right:0}
+  .peek.on::before,.peek.on::after{transform:scaleY(1)}
+  @media(prefers-reduced-motion:reduce){.peek{clip-path:none!important;transition:opacity .2s}.peek::before,.peek::after{display:none}}
+
+  .scene .acc{fill:var(--accent);stroke:var(--accent)}
+  .scene .bez path:first-child{stroke:var(--accent);stroke-dasharray:420;stroke-dashoffset:420;animation:draw 6s ease-in-out infinite}
+  @keyframes draw{0%{stroke-dashoffset:420}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+  .scene .aa,.scene .pal,.scene .trio{animation:bob 7s ease-in-out infinite}
+  .scene .pal{animation-delay:-2s}.scene .trio{animation-delay:-4s}
+  .scene .sel{animation:tw 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @media(max-width:800px){.scene .trio,.scene .sel{display:none}}
