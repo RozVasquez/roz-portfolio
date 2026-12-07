@@ -40,7 +40,7 @@ def page(path,title,desc,body,theme=''):
   <nav class="mono">{navhtml}</nav>
 </div></header>
 {body}
-<footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><span class="fl"><a class="anim" href="/resume" target="_blank" rel="noopener">Resume</a><a class="anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></span></div></footer>
+<footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><span class="fl"><a class="anim" href="/resume" target="_blank" rel="noopener">Resume</a><a class="anim" href="https://www.linkedin.com/in/rozvasquez/" target="_blank" rel="noopener">LinkedIn</a><a class="anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></span></div></footer>
 <script src="/app.js"></script>
 </body>
 </html>
