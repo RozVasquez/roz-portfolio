@@ -341,3 +341,9 @@
   .hi-h .rot .tt{position:absolute;left:0;top:0}
   .hi-h .rot .cur{position:absolute;top:0;font-style:normal;font-weight:300;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
+
+  .hi-h .rot{display:inline-grid}
+  .hi-h .rot>*{grid-area:1/1}
+  .hi-h .rot .tt,.hi-h .rot .cur{position:static}
+  .hi-h .rot .line{white-space:nowrap}
+  .hi-h .rot .cur{display:inline}
