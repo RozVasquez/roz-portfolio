@@ -360,3 +360,8 @@
   .scene .pal{animation-delay:-2s}.scene .trio{animation-delay:-4s}
   .scene .sel{animation:tw 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @media(max-width:800px){.scene .trio,.scene .sel{display:none}}
+  .hi-h .rot{vertical-align:baseline}
+  .hi-h .rot .ghost{white-space:nowrap;display:block}
+  .hi-h .rot .line{display:block}
+  .hi-h .rot .tt,.hi-h .rot .cur{display:inline}
+  @media(max-width:520px){.hero h1.hi-h{font-size:clamp(2rem,9vw,2.6rem)}}
