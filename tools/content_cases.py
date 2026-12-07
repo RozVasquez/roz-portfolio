@@ -57,7 +57,7 @@ rj=C['rjp-gems']['items']
 byt={x['title']:x for x in rj}
 case('rjp-gems','Case study: RJP GEMS',
  'Video ads, promo graphics and creator outreach for a jewelry and bead store in New York.',
- [['Client','RJP GEMS, a jewelry and gemstone bead store in New York’s Diamond District'],['My role','Video editor and ad producer, Meta ads manager, Shopify builder, since 2025'],['Platforms','Facebook, Instagram, TikTok, rjpgems.com'],['Work','Ad videos, promo graphics, Meta ads, creator outreach, the Shopify store']],
+ [['Client','RJP GEMS, a jewelry and gemstone bead store in New York’s Diamond District'],['My role','Video Editor, Ads, Designer and Shopify, since 2025'],['Platforms','Facebook, Instagram, TikTok, rjpgems.com'],['Work','Ad videos, promo graphics, Meta ads, creator outreach, the Shopify store']],
  [
   ['The project',['RJP GEMS is a jewelry brand, and I make the videos and graphics that go out on its social accounts and in its paid ads. The work covers Facebook, Instagram and TikTok.','Beyond the content, I run the brand’s Meta ads. I also created its Shopify store, rjpgems.com, and I manage it.']],
   ['How the ads get made',['I start with competitor research and market analysis, then build ad concepts from what I find, using storytelling and direct-response editing. I also create AI-generated marketing assets and promotional graphics as part of the workflow.','I work with the marketing team to test and revise the ads.']],
