@@ -32,38 +32,27 @@ window.bindPeek = root => root.querySelectorAll('[data-peek]').forEach(a => {
   a.addEventListener('mouseleave', () => peek.classList.remove('on'));
 });
 
-// ----- text rows with hover image -----
-window.workRows = (items, hrefFn, small) => {
-  const ul = el('ul', 'work-list' + (small ? ' sm' : ''));
-  items.forEach(it => {
-    const li = el('li', 'rv'); const a = el('a'); a.href = hrefFn(it); a.dataset.peek = it.preview;
-    a.innerHTML = `<img class="rt" loading="lazy" alt="" src="${esc(it.preview)}"><span class="t">${esc(it.title)}</span><span class="lead"></span><span class="arr">→</span>`;
-    li.append(a); ul.append(li);
+// ----- natural-aspect gallery (static markup; flex ratio set from each image) -----
+document.querySelectorAll('.gallery').forEach(g => {
+  const ids = JSON.parse(g.dataset.ids);
+  g.querySelectorAll('figure').forEach((f, i) => {
+    const im = f.querySelector('img');
+    const fit = () => { const r = im.naturalWidth / im.naturalHeight; f.style.flex = `${r} 1 ${Math.round(r * 300)}px`; f.style.maxWidth = Math.round(r * 760) + 'px'; };
+    im.complete && im.naturalWidth ? fit() : im.addEventListener('load', fit);
+    f.onclick = () => openLb(ids, i);
   });
-  bindPeek(ul); return ul;
-};
-
-// ----- natural-aspect gallery -----
-window.gallery = (media, title) => {
-  const ids = media.filter(m => m.t === 'img').map(m => m.id);
-  const g = el('div', 'gallery');
-  ids.forEach((id, i) => {
-    const f = el('figure', 'rv'); const im = new Image(); im.alt = title + ' ' + (i + 1); im.src = IMG(id, 1400);
-    im.onload = () => { const r = im.naturalWidth / im.naturalHeight; f.style.flex = `${r} 1 ${Math.round(r * 300)}px`; f.style.maxWidth = Math.round(r * 760) + 'px'; };
-    f.append(im); f.onclick = () => openLb(ids, i); g.append(f);
-  }); return g;
-};
+});
 // ----- video at its own aspect ratio -----
-window.videoBox = (id, title) => {
-  const box = el('div', 'vid rv'); const probe = new Image(); let done = false;
+document.querySelectorAll('.vid[data-vid]').forEach(box => {
+  const id = box.dataset.vid, probe = new Image(); let done = false;
   const build = r => { if (done) return; done = true; box.style.setProperty('--r', r);
-    const f = document.createElement('iframe'); f.src = PREV(id); f.title = title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; box.append(f); };
+    const f = document.createElement('iframe'); f.src = PREV(id); f.title = box.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; box.append(f); };
   probe.onload = () => build(probe.naturalWidth / probe.naturalHeight); probe.onerror = () => build(16 / 9); setTimeout(() => build(16 / 9), 4000);
-  probe.src = THUMB(id); return box;
-};
+  probe.src = THUMB(id);
+});
+bindPeek(document);
 
 // ----- shared page behaviour -----
-document.querySelectorAll('[data-mail]').forEach(a => { a.href = window.EMAIL_HREF || '#'; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 const nav = document.querySelector('.nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
@@ -87,3 +76,5 @@ window.finishPage = () => {
     [...txt].forEach((c, i) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.transitionDelay = i * 18 + 'ms'; box.append(s); });
     a.append(box); });
 };
+
+finishPage();

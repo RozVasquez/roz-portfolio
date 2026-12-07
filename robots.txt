@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rozvasquez.xyz/sitemap.xml

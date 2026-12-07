@@ -1,0 +1,51 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/resume",
+      "destination": "/resume.pdf"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/category.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "(?<c>.*)"
+        }
+      ],
+      "destination": "/work/:c",
+      "permanent": true
+    },
+    {
+      "source": "/item.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "(?<c>.*)"
+        },
+        {
+          "type": "query",
+          "key": "i",
+          "value": "(?<i>.*)"
+        }
+      ],
+      "destination": "/work/:c/:i",
+      "permanent": true
+    },
+    {
+      "source": "/category.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/item.html",
+      "destination": "/work",
+      "permanent": true
+    }
+  ]
+}
