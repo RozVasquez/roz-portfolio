@@ -167,3 +167,5 @@
     .rt{display:block;width:56px;height:auto;max-height:70px;align-self:center;order:-1}
     .work-list a{gap:12px}
   }
+
+  footer .fl{display:flex;gap:28px}
