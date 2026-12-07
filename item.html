@@ -33,13 +33,13 @@
 <script src="/data.js"></script>
 <script src="/app.js"></script>
 <script>
-const parts = location.pathname.split('/').filter(Boolean);
-const cat = CATS.find(c => c.slug === parts[1]);
-const idx = cat ? cat.items.findIndex(i => i.slug === parts[2]) : -1;
-if (idx < 0) { location.replace(cat ? '/work/' + cat.slug : '/'); } else {
+const q = new URLSearchParams(location.search), pp = location.pathname.split('/').filter(Boolean);
+const cat = CATS.find(c => c.slug === (q.get('c') || pp[1]));
+const idx = cat ? cat.items.findIndex(i => i.slug === (q.get('i') || pp[2])) : -1;
+if (idx < 0) { location.replace(cat ? '/category.html?c=' + cat.slug : '/'); } else {
   const it = cat.items[idx];
   document.title = it.title + ' — Roz Vasquez';
-  const cl = document.getElementById('cl'); cl.href = '/work/' + cat.slug; cl.textContent = cat.title;
+  const cl = document.getElementById('cl'); cl.href = '/category.html?c=' + cat.slug; cl.textContent = cat.title;
   document.getElementById('cr').textContent = it.title;
   document.getElementById('it').textContent = it.title;
   document.getElementById('ib').textContent = it.badge || '';
@@ -52,8 +52,8 @@ if (idx < 0) { location.replace(cat ? '/work/' + cat.slug : '/'); } else {
   it.links.forEach(([t, u]) => { const a = el('a', 'reel anim', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.getElementById('links').append(a); });
   const pv = document.getElementById('pv'), nx = document.getElementById('nx');
   const p = cat.items[idx - 1], n = cat.items[idx + 1];
-  if (p) { pv.href = '/work/' + cat.slug + '/' + p.slug; pv.textContent = '← ' + p.title; } else { pv.href = '/work/' + cat.slug; pv.textContent = '← ' + cat.title; }
-  if (n) { nx.href = '/work/' + cat.slug + '/' + n.slug; nx.textContent = n.title + ' →'; } else { nx.href = '/work/' + cat.slug; nx.textContent = 'Back to ' + cat.title; }
+  if (p) { pv.href = '/item.html?c=' + cat.slug + '&i=' + p.slug; pv.textContent = '← ' + p.title; } else { pv.href = '/category.html?c=' + cat.slug; pv.textContent = '← ' + cat.title; }
+  if (n) { nx.href = '/item.html?c=' + cat.slug + '&i=' + n.slug; nx.textContent = n.title + ' →'; } else { nx.href = '/category.html?c=' + cat.slug; nx.textContent = 'Back to ' + cat.title; }
   finishPage();
 }
 </script>

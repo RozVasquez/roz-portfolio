@@ -94,7 +94,7 @@
 <script src="/app.js"></script>
 <script>
 const list = document.getElementById('work-list');
-list.append(workRows(CATS.map(c => ({ title: c.title, slug: c.slug, preview: mediaThumb(c.items[0].cover) })), c => '/work/' + c.slug));
+list.append(workRows(CATS.map(c => ({ title: c.title, slug: c.slug, preview: mediaThumb(c.items[0].cover) })), c => '/category.html?c=' + c.slug));
 finishPage();
 </script>
 </body>

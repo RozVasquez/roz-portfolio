@@ -33,7 +33,7 @@
 <script src="/data.js"></script>
 <script src="/app.js"></script>
 <script>
-const slug = location.pathname.split('/').filter(Boolean)[1];
+const slug = new URLSearchParams(location.search).get('c') || location.pathname.split('/').filter(Boolean)[1];
 const cat = CATS.find(c => c.slug === slug);
 if (!cat) { location.replace('/'); } else {
   document.title = cat.title + ' — Roz Vasquez';
@@ -41,7 +41,7 @@ if (!cat) { location.replace('/'); } else {
   document.getElementById('ct').textContent = cat.title;
   if (cat.since) document.getElementById('cs').textContent = cat.since;
   document.getElementById('ci').textContent = cat.intro;
-  document.getElementById('items').append(workRows(cat.items.map(it => ({ title: it.title, slug: it.slug, preview: mediaThumb(it.cover) })), it => '/work/' + cat.slug + '/' + it.slug, true));
+  document.getElementById('items').append(workRows(cat.items.map(it => ({ title: it.title, slug: it.slug, preview: mediaThumb(it.cover) })), it => '/item.html?c=' + cat.slug + '&i=' + it.slug, true));
   (cat.extra || []).forEach(([t, u]) => { const a = el('a', 'reel anim', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.getElementById('extra').append(a); });
   finishPage();
 }
