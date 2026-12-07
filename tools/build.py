@@ -117,7 +117,8 @@ urls=['/','/work','/about']
 cov=lambda c:{"title":c["title"],"cover":c["items"][0]["cover"]}
 page('/','Roz Vasquez — Video Editor & Graphic Designer','Roz Vasquez — video editor and graphic designer who turns raw footage and ideas into content that converts.',f'''<main>
 <div class="wrap hero">
-  <h1 class="split">I’m Roz, a <em>video editor</em> and <em>graphic designer</em> who turns raw footage and ideas into content that converts.</h1>
+  <h1 class="hi-h">Hi, I’m Roz,<br>a <span class="rot" aria-hidden="true"><em class=on>Video Editor</em><em>Graphic Designer</em><em>AI Designer</em><em>Website Developer</em><em>Shopify Developer</em></span><span class="sr">Video Editor, Graphic Designer, AI Designer, Website Developer, Shopify Developer</span></h1>
+  <p class="lead">I turn raw footage and ideas into content that converts.</p>
   <p class="open"><span class="dot"></span>Open for opportunities</p>
   <a class="btn anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a>
 </div>
