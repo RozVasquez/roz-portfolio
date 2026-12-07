@@ -9,7 +9,7 @@
   ],
   "redirects": [
     {
-      "source": "/category.html",
+      "source": "/category",
       "has": [
         {
           "type": "query",
@@ -21,7 +21,7 @@
       "permanent": true
     },
     {
-      "source": "/item.html",
+      "source": "/item",
       "has": [
         {
           "type": "query",
@@ -38,12 +38,12 @@
       "permanent": true
     },
     {
-      "source": "/category.html",
+      "source": "/category",
       "destination": "/work",
       "permanent": true
     },
     {
-      "source": "/item.html",
+      "source": "/item",
       "destination": "/work",
       "permanent": true
     }
