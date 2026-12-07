@@ -54,6 +54,10 @@ def rows(items,hrefs,small=False):
         p=mthumb(it['cover'])
         out+=f'\n  <li class="rv"><a href="{h}" data-peek="{p}"><img class="rt" loading="lazy" alt="" src="{p}"><span class="t">{esc(it["title"])}</span><span class="lead"></span><span class="arr">→</span></a></li>'
     return out+'\n</ul>'
+def fmt_in(x):
+    if x.get('id'): return f'<img src="{IMG(x["id"],700)}" alt="{esc(x["name"])} example" style="width:100%;height:100%;object-fit:cover">'
+    if x.get('mock'): return f'<img class="lg" src="{IMG(x["logo"],700)}" alt="REAGAN NY logo on the {esc(x["name"]).lower()} layout">'
+    return ''
 def media_html(media,title,grid=False):
     imgs=[m for m in media if m['t']=='img']; vids=[m for m in media if m['t']=='vid']; out=''
     if imgs:
@@ -91,7 +95,7 @@ def kit_html(it,grid):
         elif t=='type':
             out+='<div class="kit-type">'+''.join(f'<div class="rv"><span class="mono">{esc(x["role"])} · {esc(x["font"])}</span><div style="font-family:{x["css"]}">{esc(x["sample"])}</div><small>{esc(x["note"])}</small></div>' for x in b['items'])+'</div>'
         elif t=='formats':
-            out+='<div class="kit-fmt">'+''.join(f'<figure class="rv"><div class="box" style="aspect-ratio:{x["w"]}/{x["h"]}"></div><figcaption><b>{esc(x["name"])}</b> <span class="mono">{x["w"]} × {x["h"]}</span><br>{esc(x["note"])}</figcaption></figure>' for x in b['items'])+'</div>'
+            out+='<div class="kit-fmt">'+''.join(f'<figure class="rv"><div class="box {x.get("mock","")}" style="aspect-ratio:{x["w"]}/{x["h"]}">{fmt_in(x)}</div><figcaption><b>{esc(x["name"])}</b> <span class="mono">{x["w"]} × {x["h"]}</span><br>{esc(x["note"])}</figcaption></figure>' for x in b['items'])+'</div>'
         elif t=='rules':
             out+='<div class="kit-rules rv"><div><h3 class="mono">Do</h3><ul>'+''.join(f'<li>{esc(x)}</li>' for x in b['do'])+'</ul></div><div><h3 class="mono">Don’t</h3><ul>'+''.join(f'<li>{esc(x)}</li>' for x in b['dont'])+'</ul></div></div>'
         elif t=='gallery':

@@ -292,3 +292,11 @@
   .tt-btn:hover{border-color:currentColor}
   .theme-reagan .nav .tt-btn{color:#f6f2e9;border-color:rgba(246,242,233,.4)}
   .hi-list li,.hi-list li span,.hi-list li b{text-align:left}
+
+  .kit-fmt .box{position:relative;overflow:hidden}
+  .kit-fmt .m-feed{background:#f1ede2}.kit-fmt .m-story{background:#f1ede2}.kit-fmt .m-sq{background:#cfd9ca}
+  .kit-fmt .lg{position:absolute;left:50%;top:50%;width:92%;transform:translate(-50%,-50%)}
+  .kit-fmt .m-story .lg{width:110%}
+  .kit-fmt .m-story::before,.kit-fmt .m-story::after{content:"";position:absolute;left:12%;right:12%;height:2px;background:#015e1d}
+  .kit-fmt .m-story::before{top:9%}.kit-fmt .m-story::after{bottom:9%}
+  .kit-fmt .m-sq .lg{left:auto;top:auto;right:-14%;bottom:-14%;width:78%;transform:none}

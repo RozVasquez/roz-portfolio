@@ -1888,13 +1888,15 @@
           "name": "Price-list sheet",
           "w": 1080,
           "h": 1551,
-          "note": "Red bands top and bottom, cream body with a faint grid, logo top right, title top left, product pictures on the right."
+          "note": "Red bands top and bottom, cream body with a faint grid, logo top right, title top left, product pictures on the right.",
+          "id": "1RWf2z-VXvmDnGki9zHZ9dj6y8mMSZVvm"
          },
          {
           "name": "Photobook ad",
           "w": 1080,
           "h": 1350,
-          "note": "Dimmed brown photo, white headline, book mockup, cocoa price chip, small white logo."
+          "note": "Dimmed brown photo, white headline, book mockup, cocoa price chip, small white logo.",
+          "id": "1Mb5xTp6DWuuqqedTT3GWxQ5nUy5hF7qq"
          }
         ]
        },
@@ -2124,26 +2126,32 @@
         "type": "formats",
         "h": "Layout system",
         "p": [
-         "Proposed formats. Centered, with generous space around the logo."
+         "Proposed formats, shown as layout mockups with the real logo. Centered, with generous space around it."
         ],
         "items": [
          {
           "name": "Feed post",
           "w": 1080,
           "h": 1350,
-          "note": "Logo centered on deep green, or a jewelry photo with a green strip."
+          "note": "Logo centered on deep green, or a jewelry photo with a green strip.",
+          "mock": "m-feed",
+          "logo": "1UVNygO5uJpFygOvluOWXZVAsW12IzJGd"
          },
          {
           "name": "Story",
           "w": 1080,
           "h": 1920,
-          "note": "Keep key content in the middle and leave room top and bottom."
+          "note": "Keep key content in the middle and leave room top and bottom.",
+          "mock": "m-story",
+          "logo": "1UVNygO5uJpFygOvluOWXZVAsW12IzJGd"
          },
          {
           "name": "Square",
           "w": 1080,
           "h": 1080,
-          "note": "Photo with the logo tile in a corner."
+          "note": "Photo with the logo tile in a corner.",
+          "mock": "m-sq",
+          "logo": "1UVNygO5uJpFygOvluOWXZVAsW12IzJGd"
          }
         ]
        },
