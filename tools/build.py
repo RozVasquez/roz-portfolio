@@ -110,9 +110,9 @@ def case_html(it,grid):
     return out
 urls=['/','/work','/about']
 cov=lambda c:{"title":c["title"],"cover":c["items"][0]["cover"]}
-page('/','Roz Vasquez — Video Editor & Graphic Designer for B2B','Roz Vasquez — video editor and graphic designer who turns B2B products and services into clear, polished content.',f'''<main>
+page('/','Roz Vasquez — Video Editor & Graphic Designer','Roz Vasquez — video editor and graphic designer who turns raw footage and ideas into content that converts.',f'''<main>
 <div class="wrap hero">
-  <h1 class="split">I’m Roz, a <em>video editor</em> and <em>graphic designer</em> who turns B2B products and services into clear, polished content.</h1>
+  <h1 class="split">I’m Roz, a <em>video editor</em> and <em>graphic designer</em> who turns raw footage and ideas into content that converts.</h1>
   <p class="open"><span class="dot"></span>Open for opportunities</p>
   <a class="btn anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a>
 </div>
