@@ -391,3 +391,15 @@
     .nav .wrap{gap:6px}
     .tt-btn{padding:2px 6px;font-size:.55rem;letter-spacing:0}
   }
+
+  .hi-list{font-family:var(--serif);font-size:1rem}
+  .hi-list h3{font-family:var(--mono)}
+  .hi-list li b{font-weight:500;font-size:1.1rem;letter-spacing:0;text-transform:none}
+  .hi-list li span{font-size:1rem;opacity:1}
+  .hi-list li em{font-family:var(--serif);font-size:.95rem;white-space:nowrap}
+  @media(max-width:800px){
+    .hi-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+    .hi-list li b{grid-column:1;grid-row:1}
+    .hi-list li em{grid-column:2;grid-row:1;text-align:right}
+    .hi-list li span{grid-column:1/-1;grid-row:2;display:block;color:var(--muted)}
+  }

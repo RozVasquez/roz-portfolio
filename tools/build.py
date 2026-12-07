@@ -156,7 +156,7 @@ page('/','Roz Vasquez — Video Editor & Graphic Designer','Roz Vasquez — vide
       <p class="hi-k mono">Tools: DaVinci Resolve · Premiere Pro · Photoshop · Canva · Figma</p>
     </div>
   </div>
-  <div class="hi-list mono rv">
+  <div class="hi-list rv">
     <h3>Experience</h3>
     <ul>
       <li><b>REAGAN NY</b><span>Website designer</span><em>2026</em></li>
