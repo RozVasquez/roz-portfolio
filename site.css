@@ -383,3 +383,11 @@
     .nav nav{gap:10px;font-size:.62rem;flex-wrap:nowrap}
     .tt-btn{padding:2px 7px;margin-left:0;font-size:.6rem}
   }
+  @media(max-width:800px){.hero .btn,.hero .open{align-self:flex-start}}
+  @media(max-width:600px){
+    .nav .name{font-size:.85rem}
+    .nav nav{gap:7px;font-size:.58rem;letter-spacing:0}
+    .nav nav a{letter-spacing:0}
+    .nav .wrap{gap:6px}
+    .tt-btn{padding:2px 6px;font-size:.55rem;letter-spacing:0}
+  }
