@@ -246,3 +246,14 @@
   .hl-foot span{display:flex;flex-direction:column}
   .hl-foot small{color:var(--muted);margin-bottom:2px}
   @media(max-width:560px){.hl{grid-template-columns:1fr}}
+
+  /* compact chips (replaces the big highlight cards) */
+  .chips{display:grid;gap:0;border-top:1px solid var(--rule)}
+  .cr{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .cr>.mono{color:var(--muted);font-size:.7rem}
+  .cr ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .cr li{font-size:.88rem;line-height:1;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:#fff;transition:transform .3s var(--ease),background .3s,color .3s}
+  .cr li:hover{transform:translateY(-2px);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .cr.ai li{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .cr.ai li:hover{background:var(--accent);border-color:var(--accent)}
+  @media(max-width:560px){.cr{grid-template-columns:1fr;gap:6px}}
