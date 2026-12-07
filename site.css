@@ -262,3 +262,5 @@
   .nav nav a.on{color:var(--accent);border-bottom:1px solid var(--accent)}
   .theme-reagan .nav nav a.on{color:#fff;border-bottom-color:#fff}
   .bio p{font-size:1.35rem}
+  .cols li a{border-bottom:1px solid var(--rule)}
+  .cols li a:hover{border-color:currentColor}
