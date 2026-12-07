@@ -6,11 +6,11 @@ old=open('index.html').read()
 fonts=re.search(r'(<link rel="preconnect".*?family=[^>]*>)',old,re.S).group(1)
 about=open('tools/about.html').read()
 esc=lambda s:s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
-IMG=lambda i,w=900:(i if i.startswith('/') else f'https://lh3.googleusercontent.com/d/{i}=w{w}')
+IMG=lambda i,w=900:f'https://lh3.googleusercontent.com/d/{i}=w{w}'
 THUMB=lambda i:f'https://drive.google.com/thumbnail?id={i}&sz=w800'
 mthumb=lambda m:THUMB(m['id']) if m['t']=='vid' else IMG(m['id'],600)
 for d in ['work','about']: shutil.rmtree(d,ignore_errors=True)
-THEMES={'waybright':('theme-waybright','<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">'),'inkn':('theme-inkn','<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">'),'reagan':('theme-reagan','<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">')}
+THEMES={'inkn':('theme-inkn','<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">'),'reagan':('theme-reagan','<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">')}
 def page(path,title,desc,body,theme=''):
     canon=SITE+path
     tcls,tfont=THEMES.get(theme,('',''))
@@ -98,8 +98,6 @@ def kit_html(it,grid):
             out+='<div class="kit-fmt">'+''.join(f'<figure class="rv"><div class="box {x.get("mock","")}" style="aspect-ratio:{x["w"]}/{x["h"]}">{fmt_in(x)}</div><figcaption><b>{esc(x["name"])}</b> <span class="mono">{x["w"]} × {x["h"]}</span><br>{esc(x["note"])}</figcaption></figure>' for x in b['items'])+'</div>'
         elif t=='rules':
             out+='<div class="kit-rules rv"><div><h3 class="mono">Do</h3><ul>'+''.join(f'<li>{esc(x)}</li>' for x in b['do'])+'</ul></div><div><h3 class="mono">Don’t</h3><ul>'+''.join(f'<li>{esc(x)}</li>' for x in b['dont'])+'</ul></div></div>'
-        elif t=='html':
-            out+=b['html']
         elif t=='gallery':
             out+=media_html([{'t':'img','id':i} for i in b['ids']],b['h'],True)
         out+='</section>'
