@@ -1,5 +1,5 @@
 // Content for the portfolio. Media are Google Drive file ids (files must be shared as "Anyone with the link").
-window.EMAIL_HREF = "mailto:EMAIL_HERE"; // TODO: replace with the Gmail address / compose link
+window.EMAIL_HREF = "https://mail.google.com/mail/?view=cm&fs=1&to=rozv.work.mail%40gmail.com&su=Hello%20Roz"; // opens Gmail compose in a new tab
 window.CATS = [
  {
   "slug": "books",

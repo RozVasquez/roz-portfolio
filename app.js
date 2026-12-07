@@ -63,7 +63,7 @@ window.videoBox = (id, title) => {
 };
 
 // ----- shared page behaviour -----
-document.querySelectorAll('[data-mail]').forEach(a => a.href = window.EMAIL_HREF || '#');
+document.querySelectorAll('[data-mail]').forEach(a => { a.href = window.EMAIL_HREF || '#'; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 const nav = document.querySelector('.nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
