@@ -37,6 +37,7 @@ document.querySelectorAll('.gallery').forEach(g => {
   const ids = JSON.parse(g.dataset.ids);
   g.querySelectorAll('figure').forEach((f, i) => {
     const im = f.querySelector('img');
+    if (g.classList.contains('grid4')) { f.onclick = () => openLb(ids, i); return; }
     const fit = () => { const r = im.naturalWidth / im.naturalHeight; f.style.flex = `${r} 1 ${Math.round(r * 300)}px`; f.style.maxWidth = Math.round(r * 760) + 'px'; };
     im.complete && im.naturalWidth ? fit() : im.addEventListener('load', fit);
     f.onclick = () => openLb(ids, i);

@@ -1,0 +1,122 @@
+# Builds the static site (clean URLs) from data.json. Run from the repo root: python3 tools/build.py
+import json,os,re,shutil
+D=json.load(open('data.json')); MAIL=D['email']; CATS=D['cats']
+SITE='https://rozvasquez.xyz'
+old=open('index.html').read()
+fonts=re.search(r'(<link rel="preconnect".*?family=[^>]*>)',old,re.S).group(1)
+about=open('tools/about.html').read()
+esc=lambda s:s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
+IMG=lambda i,w=900:f'https://lh3.googleusercontent.com/d/{i}=w{w}'
+THUMB=lambda i:f'https://drive.google.com/thumbnail?id={i}&sz=w800'
+mthumb=lambda m:THUMB(m['id']) if m['t']=='vid' else IMG(m['id'],600)
+for d in ['work','about']: shutil.rmtree(d,ignore_errors=True)
+def page(path,title,desc,body):
+    canon=SITE+path
+    h=f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:type" content="website">
+{fonts}
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="/" class="name">Roz Vasquez</a>
+  <nav class="mono"><a href="/work">Work</a><a href="/about">About</a><a href="/resume" target="_blank" rel="noopener">Resume</a><a href="{MAIL}" target="_blank" rel="noopener noreferrer">Contact</a></nav>
+</div></header>
+{body}
+<footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><span class="fl"><a class="anim" href="/resume" target="_blank" rel="noopener">Resume</a><a class="anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></span></div></footer>
+<script src="/app.js"></script>
+</body>
+</html>
+'''
+    if path=='/': open('index.html','w').write(h); return
+    d='.'+path; os.makedirs(d,exist_ok=True); open(d+'/index.html','w').write(h)
+def rows(items,hrefs,small=False):
+    out=f'<ul class="work-list{" sm" if small else ""}">'
+    for it,h in zip(items,hrefs):
+        p=mthumb(it['cover'])
+        out+=f'\n  <li class="rv"><a href="{h}" data-peek="{p}"><img class="rt" loading="lazy" alt="" src="{p}"><span class="t">{esc(it["title"])}</span><span class="lead"></span><span class="arr">→</span></a></li>'
+    return out+'\n</ul>'
+def media_html(media,title,grid=False):
+    imgs=[m for m in media if m['t']=='img']; vids=[m for m in media if m['t']=='vid']; out=''
+    if imgs:
+        out+=f'<div class="gallery{" grid4" if grid else ""}" data-ids=\''+json.dumps([m['id'] for m in imgs])+'\'>'+''.join(f'<figure class="rv"><img src="{IMG(m["id"],1400)}" alt="{esc(title)} {i+1}"></figure>' for i,m in enumerate(imgs))+'</div>'
+    for i,m in enumerate(vids):
+        out+=f'<div class="vid rv" data-vid="{m["id"]}" data-title="{esc(title)}{" "+str(i+1) if i else ""}"></div>'
+    return out
+def case_html(it,grid):
+    c=it['case']
+    f='<dl class="facts-l rv">'+''.join(f'<div><dt class="mono">{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k,v in c['facts'])+'</dl>'
+    out=f
+    for sec in c['sections']:
+        h,paras=sec[0],sec[1]; media=sec[2] if len(sec)>2 else []; links=sec[3] if len(sec)>3 else []
+        out+=f'<section class="cs"><h2 class="rv">{esc(h)}</h2>'+''.join(f'<p class="rv">{esc(p)}</p>' for p in paras)
+        if media: out+=media_html(media,h,grid)
+        if links: out+='<div class="links">'+''.join(f'<a class="reel anim" href="{u}"'+(' target="_blank" rel="noopener"' if u.startswith('http') else '')+f'>{esc(t)}</a>' for t,u in links)+'</div>'
+        out+='</section>'
+    return out
+urls=['/','/work','/about']
+cov=lambda c:{"title":c["title"],"cover":c["items"][0]["cover"]}
+page('/','Roz Vasquez — Video Editor & Graphic Designer for B2B','Roz Vasquez — video editor and graphic designer who turns B2B products and services into clear, polished content.',f'''<main>
+<div class="wrap hero">
+  <h1 class="split">I’m Roz, a <em>video editor</em> and <em>graphic designer</em> who turns B2B products and services into clear, polished content.</h1>
+  <p class="open"><span class="dot"></span>Open for opportunities</p>
+  <a class="btn anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a>
+</div>
+<section><div class="wrap">
+  <div class="sec-head rv"><h2>Work</h2></div>
+  {rows([cov(c) for c in CATS],["/work/"+c["slug"] for c in CATS])}
+</div></section>
+</main>''')
+page('/work','Work — Roz Vasquez','Selected work and case studies by Roz Vasquez.',f'''<main>
+<div class="wrap page-head"><span class="crumb mono"><a href="/">Home</a> / Work</span><h1 class="rv">Work</h1></div>
+<section class="pad" style="border-top:0"><div class="wrap">
+  {rows([cov(c) for c in CATS],["/work/"+c["slug"] for c in CATS])}
+</div></section>
+</main>''')
+page('/about','About — Roz Vasquez','About Roz Vasquez: experience, awards, education, certifications and skills.',f'''<main>
+<div class="wrap page-head"><span class="crumb mono"><a href="/">Home</a> / About</span><h1 class="rv">About</h1></div>
+{about}
+<section class="contact pad"><div class="wrap"><h2 class="rv">Have a product or service to explain? Let’s talk.</h2><a class="big anim rv" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></div></section>
+</main>''')
+for c in CATS:
+    items=c['items']; grid=c['slug']=='books'
+    since=f'<span class="badge-l">{esc(c["since"])}</span>' if c.get('since') else ''
+    extra=''.join(f'<a class="reel anim" href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t,u in c.get('extra',[]))
+    page('/work/'+c['slug'],f'{c["title"]} — Roz Vasquez',c['intro'],f'''<main>
+<div class="wrap page-head"><span class="crumb mono"><a href="/">Home</a> / <a href="/work">Work</a> / {esc(c["title"])}</span><h1 class="rv">{esc(c["title"])}</h1>{since}<p class="rv">{esc(c["intro"])}</p></div>
+<section class="pad" style="border-top:0"><div class="wrap">
+  {rows(items,["/work/"+c["slug"]+"/"+i["slug"] for i in items],True)}
+  <p class="rv" style="margin-top:36px">{extra}</p>
+  <div class="pager"><a href="/work" class="anim">← All work</a><span></span></div>
+</div></section>
+</main>''')
+    urls.append('/work/'+c['slug'])
+    for n,it in enumerate(items):
+        body=case_html(it,grid) if it.get('case') else media_html(it['media'],it['title'],grid)
+        links='' if it.get('case') else ''.join(f'<a class="reel anim" href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t,u in it['links'])
+        pv=items[n-1] if n>0 else None; nx=items[n+1] if n<len(items)-1 else None
+        pvh=(f'<a href="/work/{c["slug"]}/{pv["slug"]}">← {esc(pv["title"])}</a>' if pv else f'<a href="/work/{c["slug"]}">← {esc(c["title"])}</a>')
+        nxh=(f'<a href="/work/{c["slug"]}/{nx["slug"]}">{esc(nx["title"])} →</a>' if nx else f'<a href="/work/{c["slug"]}">Back to {esc(c["title"])}</a>')
+        badge=f'<span class="badge-l">{esc(it["badge"])}</span>' if it['badge'] else ''
+        desc=f'<p class="rv">{esc(it["desc"])}</p>' if it['desc'] else ''
+        page(f'/work/{c["slug"]}/{it["slug"]}',f'{it["title"]} — Roz Vasquez',it['desc'] or f'{it["title"]}, {c["title"]} by Roz Vasquez.',f'''<main>
+<div class="wrap page-head" style="padding-bottom:20px"><span class="crumb mono"><a href="/">Home</a> / <a href="/work">Work</a> / <a href="/work/{c["slug"]}">{esc(c["title"])}</a> / {esc(it["title"])}</span><h1 class="rv">{esc(it["title"])}</h1>{badge}{desc}</div>
+<section class="pad{" casepage" if it.get("case") else ""}" style="border-top:0;padding-top:30px"><div class="wrap">
+  {body}
+  <div class="links">{links}</div>
+  <div class="pager">{pvh}{nxh}</div>
+</div></section>
+</main>''')
+        urls.append(f'/work/{c["slug"]}/{it["slug"]}')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
+print(len(urls),'pages')

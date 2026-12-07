@@ -169,3 +169,16 @@
   }
 
   footer .fl{display:flex;gap:28px}
+
+  /* case studies + grid */
+  .facts-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 36px;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:54px}
+  .facts-l dt{color:var(--muted);margin-bottom:4px}
+  .facts-l dd{font-size:1.02rem;line-height:1.45}
+  .cs{margin-bottom:56px}
+  .cs h2{font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.01em;margin-bottom:14px}
+  .cs p{font-size:1.15rem;max-width:62ch;margin-bottom:14px}
+  .cs .gallery,.cs .vid{margin-top:22px}
+  .gallery.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+  .gallery.grid4 figure{flex:none;max-width:none}
+  @media(max-width:1000px){.gallery.grid4{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.gallery.grid4{grid-template-columns:repeat(2,1fr);gap:10px}}

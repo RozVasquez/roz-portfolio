@@ -7,6 +7,119 @@
    "intro": "At Tell My Tale, I design personalized children’s books and spread templates, blending AI artwork with hand finishing in Photoshop.",
    "items": [
     {
+     "slug": "case-study",
+     "title": "Case study: Tell My Tale personalized books",
+     "media": [
+      {
+       "t": "img",
+       "id": "1HqB_0682I_hrtDLirpxX1RmL3QATRkp-"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "1HqB_0682I_hrtDLirpxX1RmL3QATRkp-"
+     },
+     "desc": "How I turn a story from Tell My Tale into a finished, personalized children’s book.",
+     "badge": "Tell My Tale",
+     "links": [],
+     "case": {
+      "facts": [
+       [
+        "Client",
+        "Tell My Tale"
+       ],
+       [
+        "My role",
+        "Book designer, plus checking and fixing every book before it is final"
+       ],
+       [
+        "Tools",
+        "Photoshop, ChatGPT image generation, Seedream for spread templates"
+       ],
+       [
+        "Shown here",
+        "Three titles: Brave Little Journey, Magical Day as a Train Conductor, Learning to Fly"
+       ]
+      ],
+      "sections": [
+       [
+        "The project",
+        [
+         "Tell My Tale makes personalized children’s books. On the cover of Brave Little Journey, the child’s own name sits right under the title, which tells you how personal these books are meant to feel.",
+         "I design the books. The story comes from Tell My Tale, and my job is to turn it into pages a parent would be happy to hand to a child."
+        ]
+       ],
+       [
+        "What I do",
+        [
+         "Each book is a set of designed pieces: a cover, a dedication page, a blessing page and a run of illustrated spreads. The Brave Little Journey and Magical Day files each have 16 spreads. Learning to Fly has cover options and its own spreads.",
+         "For the artwork I use ChatGPT image generation, and I use Seedream when I need spread templates. Then I take everything into Photoshop to edit, fix and lay out the final pages."
+        ]
+       ],
+       [
+        "Checking every book",
+        [
+         "I also bug-fix the books. Because a child’s name and story are on every page, mistakes are easy to spot, so catching and correcting problems is part of the job, not an extra step at the end. My goal is for each book to leave my hands perfect."
+        ]
+       ],
+       [
+        "The covers and spreads",
+        [
+         "A few pages from each book are below. Each title has its own page with every cover and spread."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "1HqB_0682I_hrtDLirpxX1RmL3QATRkp-"
+         },
+         {
+          "t": "img",
+          "id": "1hpMrxB_rtohFn0mx9MIO2djQzh9oeFgZ"
+         },
+         {
+          "t": "img",
+          "id": "1bpJ1HUQZ_UsE47mY4M3diGg5EyBAuEs4"
+         },
+         {
+          "t": "img",
+          "id": "1KfLyLlXa3qfyCEVw_1XyOs6QwrtHPtvo"
+         },
+         {
+          "t": "img",
+          "id": "14EO8HWNITVjwFah_WTvVnTvsA1Ofe55Y"
+         },
+         {
+          "t": "img",
+          "id": "1d5xGYt2gdFJW25gdzvoo4Wpfkp9jRShp"
+         },
+         {
+          "t": "img",
+          "id": "1ifBXyNZIAowFgz7-sOzF3AZBHEpCq7-g"
+         },
+         {
+          "t": "img",
+          "id": "1_Ilx_PZGwj6lM3BEaeMnp_AbRRcD6v66"
+         }
+        ],
+        [
+         [
+          "Brave Little Journey",
+          "/work/books/brave-little-journey"
+         ],
+         [
+          "Magical Day as a Train Conductor",
+          "/work/books/magical-day-as-a-train-conductor"
+         ],
+         [
+          "Learning to Fly",
+          "/work/books/learning-to-fly"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
      "slug": "brave-little-journey",
      "title": "Brave Little Journey",
      "media": [
@@ -225,6 +338,126 @@
    "intro": "I edit short films from raw footage to final cut, and design the posters that go with them.",
    "items": [
     {
+     "slug": "case-study",
+     "title": "Case study: Lado and Pahina",
+     "media": [
+      {
+       "t": "img",
+       "id": "1mVvr-5LTAavMlzYnnpn0yC2iPdLE6BVb"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "1mVvr-5LTAavMlzYnnpn0yC2iPdLE6BVb"
+     },
+     "desc": "Post-production on two award-winning short films, from rough footage to final picture and sound.",
+     "badge": "Best Film, Box Office · Best Film, Best Cinematography",
+     "links": [],
+     "case": {
+      "facts": [
+       [
+        "Films",
+        "Lado (2025), Pahina (2024)"
+       ],
+       [
+        "Lado",
+        "Directed by John Rey De La Cruz. My roles: lead editor, sound designer, colorist and cinematographer"
+       ],
+       [
+        "Pahina",
+        "Camarines Norte State Colleges, Main Campus. About ten minutes long. My role: production editor, Anino x Timsi Production"
+       ],
+       [
+        "Tools",
+        "DaVinci Resolve"
+       ],
+       [
+        "Recognition",
+        "Lado: Best Film and Box Office, Bantayog Film Festival 2025. Pahina: Best Film and Best Cinematography, 7th DOH Film Festival 2024"
+       ]
+      ],
+      "sections": [
+       [
+        "Lado",
+        [
+         "Lado was directed by John Rey De La Cruz. On this one I wore four hats: I shot it as the cinematographer, edited it as the lead editor, designed the sound and did the color grade. All of it was done in DaVinci Resolve.",
+         "The film won Best Film and Box Office at the Bantayog Film Festival 2025. The page also has the poster, the teaser artwork from Timsi Production and a behind-the-scenes film, Meet the Production 2025."
+        ],
+        [
+         {
+          "t": "vid",
+          "id": "1GZVhmIm5O48ZMJPntj3UxCDZCKW1qX19"
+         }
+        ],
+        []
+       ],
+       [
+        "Pahina",
+        [
+         "Pahina won Best Film and Best Cinematography at the 7th DOH Film Festival in 2024. The film, which runs about ten minutes, was made by Camarines Norte State Colleges, Main Campus, and made the final roster of the festival. I worked on it as production editor with Anino x Timsi Production. Below is the trailer and the poster, which carries both awards. The full film is on Facebook."
+        ],
+        [
+         {
+          "t": "vid",
+          "id": "1u29vQr4s_ZlTBT6GcHmbjjz3o-GWKq98"
+         }
+        ],
+        [
+         [
+          "Watch the full film",
+          "https://www.facebook.com/share/v/1A12AvFuH2/"
+         ]
+        ]
+       ],
+       [
+        "How I work in post",
+        [
+         "My post-production work on these films covers cutting and trimming, color grading and sound design. The aim in each case is to give the story the right pace and emotional tone, so the picture and the sound feel like one piece.",
+         "I work this way with Timsi Production, and I do the same with the LayaLente Film Society at Camarines Norte State College, where I led post-production on student films."
+        ]
+       ],
+       [
+        "Posters and artwork",
+        [
+         "The posters and teaser art for both films."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "1mVvr-5LTAavMlzYnnpn0yC2iPdLE6BVb"
+         },
+         {
+          "t": "img",
+          "id": "1CGpPriR23i8-haZEPVFranGPt30Af3Nc"
+         },
+         {
+          "t": "img",
+          "id": "1OYOuZVGh4VjNhaDK8AY0dna7wckFxq4r"
+         }
+        ],
+        [
+         [
+          "Lado page",
+          "/work/film/lado"
+         ],
+         [
+          "Pahina page",
+          "/work/film/pahina"
+         ]
+        ]
+       ],
+       [
+        "Other award-winning films I worked on",
+        [
+         "Larawan: Best Film, Best Cinematography and Best Editing, Cineminuto Film Competition.",
+         "Infernum: Movie of the Year, Best Sound Design and Best Cinematography, 2nd Daniel Maligat Jr. Film Festival.",
+         "Duman: 2nd Best Film, Bantayog Film Festival 2024."
+        ]
+       ]
+      ]
+     }
+    },
+    {
      "slug": "lado",
      "title": "Lado",
      "media": [
@@ -268,7 +501,12 @@
      },
      "desc": "Poster and trailer for the award-winning short.",
      "badge": "Best Film, Best Cinematography · 7th DOH Film Festival 2024",
-     "links": []
+     "links": [
+      [
+       "Watch the full film",
+       "https://www.facebook.com/share/v/1A12AvFuH2/"
+      ]
+     ]
     }
    ]
   },
@@ -277,6 +515,77 @@
    "title": "Freelance videos",
    "intro": "Short, direct-response video ads that explain a product clearly and drive action.",
    "items": [
+    {
+     "slug": "case-study",
+     "title": "Case study: short-form ads for paid social",
+     "media": [
+      {
+       "t": "vid",
+       "id": "1tglwMwMHCgCL6DWvsQjPcTVHBVGpDXoR"
+      }
+     ],
+     "cover": {
+      "t": "vid",
+      "id": "1tglwMwMHCgCL6DWvsQjPcTVHBVGpDXoR"
+     },
+     "desc": "Direct-response video ads built for Facebook, Instagram and TikTok, including an AI UGC ad.",
+     "badge": "",
+     "links": [],
+     "case": {
+      "facts": [
+       [
+        "Type",
+        "Short-form paid social ads, freelance"
+       ],
+       [
+        "My role",
+        "Video editor"
+       ],
+       [
+        "Platforms",
+        "Facebook, Instagram, TikTok"
+       ]
+      ],
+      "sections": [
+       [
+        "What these ads are for",
+        [
+         "These are the product ads from my freelance folder. Each one is a short video meant to run as a paid ad, so it has to explain the product and ask for the click inside a few seconds.",
+         "One of them is an AI UGC direct-response ad for an apple cider vinegar product, made in the UGC style."
+        ]
+       ],
+       [
+        "How I edit them",
+        [
+         "My focus is clarity and keeping people watching. I work on the story, the pacing, the captions and how the shots flow into each other, so a viewer understands the product without having to think.",
+         "The same approach applies to the ads I made at AR Prints in 2025 for Facebook, Instagram and TikTok campaigns."
+        ]
+       ],
+       [
+        "Two of the ads",
+        [
+         "The apple cider vinegar UGC ad and Ad no. 1."
+        ],
+        [
+         {
+          "t": "vid",
+          "id": "1tglwMwMHCgCL6DWvsQjPcTVHBVGpDXoR"
+         },
+         {
+          "t": "vid",
+          "id": "19V5Xzc2Rs7_TN5Mfp5QxnX0P_u05Ick9"
+         }
+        ],
+        [
+         [
+          "All six videos",
+          "/work/freelance"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
     {
      "slug": "ai-ugc-ad-apple-cider-vinegar",
      "title": "AI UGC ad: apple cider vinegar",
@@ -382,6 +691,335 @@
    ]
   },
   {
+   "slug": "projectflow",
+   "title": "ProjectFlow",
+   "intro": "Social media content for ProjectFlow.ph, a construction project management app: carousels, single image posts and stories.",
+   "since": "2025",
+   "items": [
+    {
+     "slug": "case-study",
+     "title": "Case study: the ProjectFlow.ph campaign",
+     "media": [
+      {
+       "t": "img",
+       "id": "1bSzxbQU3dd0sCKcwpEixWlg5Z8w2CdPr"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "1bSzxbQU3dd0sCKcwpEixWlg5Z8w2CdPr"
+     },
+     "desc": "Carousels, single image posts and stories for a construction software campaign.",
+     "badge": "",
+     "links": [],
+     "case": {
+      "facts": [
+       [
+        "Client",
+        "ProjectFlow.ph, through SWR Software Development Services"
+       ],
+       [
+        "Period",
+        "January to May 2025"
+       ],
+       [
+        "My role",
+        "Graphic designer and marketing video editor"
+       ],
+       [
+        "Work",
+        "Reels for Facebook and Instagram, carousels, single image posts, interactive stories"
+       ]
+      ],
+      "sections": [
+       [
+        "The project",
+        [
+         "ProjectFlow.ph is software for managing construction projects. In 2025 I worked on its social media campaign at SWR Software Development Services, as both the graphic designer and the video editor.",
+         "The posts speak to people who run construction businesses. One asks whether construction software is only for big companies. Another asks what happens when client and team info lives in a sea of scattered files. Others cover finances and inventory."
+        ]
+       ],
+       [
+        "What I made",
+        [
+         "I designed carousels, single image posts and interactive stories, and edited Reels for Facebook and Instagram. Some of the graphics show the ProjectFlow app itself, with its projects, costs and proposals, so people can see the product instead of reading about it."
+        ]
+       ],
+       [
+        "How the carousels are built",
+        [
+         "The working files for the carousels are named Hook, Act 1, Act 3 and CTA. That is the shape I used: a first slide that makes people stop, a few slides that tell the point, and a last slide that tells the reader what to do next."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "1QbB_NofOQFj2dGGR2YxuIKXYX3v9oJnY"
+         },
+         {
+          "t": "img",
+          "id": "10fVfpE4D6oyNcQW3ZyLkjqFBAYWKns-E"
+         }
+        ],
+        [
+         [
+          "All carousels",
+          "/work/projectflow/carousels"
+         ]
+        ]
+       ],
+       [
+        "Single image posts",
+        [
+         "Stand-alone posts for the feed."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "1Ukkf-pCzeXy5JzZ8aAgUxbB4PPRs2oZf"
+         },
+         {
+          "t": "img",
+          "id": "1bSzxbQU3dd0sCKcwpEixWlg5Z8w2CdPr"
+         },
+         {
+          "t": "img",
+          "id": "1f2X94syG3likliKc3wF_BeSf6jBCQ4hX"
+         },
+         {
+          "t": "img",
+          "id": "1V95UkwOIE2S2Jsx7NweoB33WN8FhmRXK"
+         }
+        ],
+        [
+         [
+          "All single image posts",
+          "/work/projectflow/single-image-posts"
+         ]
+        ]
+       ],
+       [
+        "Stories",
+        [
+         "Vertical stories."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "161owK8TZUe9pWsfVRKVPjErHF3QsiZqN"
+         },
+         {
+          "t": "img",
+          "id": "1CXpe3OR0If_Rewfu2YzJwBSyv2Qy_C9J"
+         },
+         {
+          "t": "img",
+          "id": "1iVAp__vanRuWqghZ63URN_36Y1XiCfkK"
+         },
+         {
+          "t": "img",
+          "id": "1D9B9v-c0JFijXEE0lztPRqT6psxd2edS"
+         }
+        ],
+        [
+         [
+          "All stories",
+          "/work/projectflow/stories"
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "slug": "carousels",
+     "title": "Carousels",
+     "media": [
+      {
+       "t": "img",
+       "id": "17xOlS6f8OLUAMA-UitCdRKX-uEKHRFQV"
+      },
+      {
+       "t": "img",
+       "id": "1QbB_NofOQFj2dGGR2YxuIKXYX3v9oJnY"
+      },
+      {
+       "t": "img",
+       "id": "1n-S8meNWRYfaksiRFJXEKW2TG2JOvq6p"
+      },
+      {
+       "t": "img",
+       "id": "10fVfpE4D6oyNcQW3ZyLkjqFBAYWKns-E"
+      },
+      {
+       "t": "img",
+       "id": "1GpYOnhQhdSuQ1XhY-qzRBW2e-nro5wov"
+      },
+      {
+       "t": "img",
+       "id": "1ABZx6F-2HNMWi5Id3L5Deafq5aGMEEb2"
+      },
+      {
+       "t": "img",
+       "id": "1SGkWJxZhDCJDSq2BR5tOJEvuG_DP55Be"
+      },
+      {
+       "t": "img",
+       "id": "1THgdguZjxFt7OFevDWubZ04iAMVBApNb"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "17xOlS6f8OLUAMA-UitCdRKX-uEKHRFQV"
+     },
+     "desc": "Carousel posts for the ProjectFlow.ph campaign, shown as full strips.",
+     "badge": "",
+     "links": []
+    },
+    {
+     "slug": "single-image-posts",
+     "title": "Single image posts",
+     "media": [
+      {
+       "t": "img",
+       "id": "1Ukkf-pCzeXy5JzZ8aAgUxbB4PPRs2oZf"
+      },
+      {
+       "t": "img",
+       "id": "1bSzxbQU3dd0sCKcwpEixWlg5Z8w2CdPr"
+      },
+      {
+       "t": "img",
+       "id": "1f2X94syG3likliKc3wF_BeSf6jBCQ4hX"
+      },
+      {
+       "t": "img",
+       "id": "1V95UkwOIE2S2Jsx7NweoB33WN8FhmRXK"
+      },
+      {
+       "t": "img",
+       "id": "1sbKOnW6EwrQlMVsLPv0p-X5loF61Q_XE"
+      },
+      {
+       "t": "img",
+       "id": "1m_Z-VAH6jdzD8_Yt9R_mzx1B2tViEsm3"
+      },
+      {
+       "t": "img",
+       "id": "1h0BoPghkwiEOmsc4n_ghiC5UHASh3CoU"
+      },
+      {
+       "t": "img",
+       "id": "1MbcJ7XrP9GRirOdw-qwvD08CwIlZW5XA"
+      },
+      {
+       "t": "img",
+       "id": "1s3LrF7A_xqNOLPi84dMbnljYsd5Hd12G"
+      },
+      {
+       "t": "img",
+       "id": "1nmtt9k4w2Dn6IbgaNmPVf9J1TqZ2bDlb"
+      },
+      {
+       "t": "img",
+       "id": "16QIj4TLTmRiU9ZVTbfzj3_xtszgfKsVD"
+      },
+      {
+       "t": "img",
+       "id": "1lSXZIf4PvTIpiRgPVOZFseOe3ALcf6N-"
+      },
+      {
+       "t": "img",
+       "id": "1bDHOyOUhgGGk4wW9vQJD_fK7dIsa54MA"
+      },
+      {
+       "t": "img",
+       "id": "1mA6nOHl8xNcVjUICassUGegXau0Yx20C"
+      },
+      {
+       "t": "img",
+       "id": "1dmSPwitfMt8Y15qx2VSezRb6NEbRN3V6"
+      },
+      {
+       "t": "img",
+       "id": "1SIhEgO93ZRZFGe31iarkxqYZcrqysBE_"
+      },
+      {
+       "t": "img",
+       "id": "1gYg5IA06E730VRdOhy3FBgcsx8zmUnMF"
+      },
+      {
+       "t": "img",
+       "id": "1F6ZC6HCvJ0ykUPvqR7fcEAgQVqO89sFF"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "1Ukkf-pCzeXy5JzZ8aAgUxbB4PPRs2oZf"
+     },
+     "desc": "Single image posts for the ProjectFlow.ph campaign.",
+     "badge": "",
+     "links": []
+    },
+    {
+     "slug": "stories",
+     "title": "Stories",
+     "media": [
+      {
+       "t": "img",
+       "id": "161owK8TZUe9pWsfVRKVPjErHF3QsiZqN"
+      },
+      {
+       "t": "img",
+       "id": "1CXpe3OR0If_Rewfu2YzJwBSyv2Qy_C9J"
+      },
+      {
+       "t": "img",
+       "id": "1iVAp__vanRuWqghZ63URN_36Y1XiCfkK"
+      },
+      {
+       "t": "img",
+       "id": "1D9B9v-c0JFijXEE0lztPRqT6psxd2edS"
+      },
+      {
+       "t": "img",
+       "id": "1scXwmBDLMFAs1LUDayK7F8uTCzhp5bJb"
+      },
+      {
+       "t": "img",
+       "id": "1Peru0lW8l6Qra66h39a0HE47CKesEo8V"
+      },
+      {
+       "t": "img",
+       "id": "1L9HvAhBqY6jZtzhEte4D5lKo-CSgKO-g"
+      },
+      {
+       "t": "img",
+       "id": "1oV7GTN9mIlfDM-M9u4j4Oxxdy2UkHKAM"
+      },
+      {
+       "t": "img",
+       "id": "1XsJzQUGCTPqE5ZvXzGnilfRLkhgZ32sv"
+      },
+      {
+       "t": "img",
+       "id": "1c2o_LlpjKrwIv1ZbVPbW62GVnc0hm1p2"
+      },
+      {
+       "t": "img",
+       "id": "1dTG9gWdYddN5470QX8rH-ldzBbm8oFIc"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "161owK8TZUe9pWsfVRKVPjErHF3QsiZqN"
+     },
+     "desc": "Interactive stories for the ProjectFlow.ph campaign.",
+     "badge": "",
+     "links": []
+    }
+   ]
+  },
+  {
    "slug": "rjp-gems",
    "title": "RJP GEMS",
    "intro": "Social and paid ad videos, promo graphics and creator outreach that put a brand in front of its audience.",
@@ -393,6 +1031,143 @@
     ]
    ],
    "items": [
+    {
+     "slug": "case-study",
+     "title": "Case study: RJP GEMS",
+     "media": [
+      {
+       "t": "img",
+       "id": "1V3bU3CU6DKSca7M5ro9NMbae7cDKNR51"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "1V3bU3CU6DKSca7M5ro9NMbae7cDKNR51"
+     },
+     "desc": "Video ads, promo graphics and creator outreach for a jewelry and bead store in New York.",
+     "badge": "",
+     "links": [],
+     "case": {
+      "facts": [
+       [
+        "Client",
+        "RJP GEMS, a jewelry and gemstone bead store in New York’s Diamond District"
+       ],
+       [
+        "My role",
+        "Video editor, since 2025"
+       ],
+       [
+        "Platforms",
+        "Facebook, Instagram, TikTok"
+       ],
+       [
+        "Work",
+        "Social and paid ad videos, promo graphics, creator outreach"
+       ]
+      ],
+      "sections": [
+       [
+        "The project",
+        [
+         "RJP GEMS is a jewelry brand, and I make the videos and graphics that go out on its social accounts and in its paid ads. The work covers Facebook, Instagram and TikTok."
+        ]
+       ],
+       [
+        "How the ads get made",
+        [
+         "I start with competitor research and market analysis, then build ad concepts from what I find, using storytelling and direct-response editing. I also create AI-generated marketing assets and promotional graphics as part of the workflow.",
+         "I work with the marketing team to test and revise the ads."
+        ]
+       ],
+       [
+        "Ad and store videos",
+        [
+         "Product stories like 1980 Pearls, the Nephrite Earring and the Hidden Beadstore, plus a store-awareness series and summer sale videos. Three of them are below, and the full set has its own page."
+        ],
+        [
+         {
+          "t": "vid",
+          "id": "1Yf4vKXiU_pkUi4fY4Ksn-l583J-XgcLv"
+         },
+         {
+          "t": "vid",
+          "id": "1GZf09Y4X5c4xWcSdhTgIfSTzzz5sdPd4"
+         },
+         {
+          "t": "vid",
+          "id": "1c59pa61EqJ1nMHWkLBlv142iACwHBLvu"
+         }
+        ],
+        [
+         [
+          "All RJP GEMS videos",
+          "/work/rjp-gems"
+         ]
+        ]
+       ],
+       [
+        "Reaching creators",
+        [
+         "I also emailed creators to get the store featured in their Reels. Two of those Reels are on the creators’ own accounts. When I checked, one had about 3,600 likes and the other about 225."
+        ],
+        [
+         {
+          "t": "vid",
+          "id": "1qs4gZ3SJIPYsExjpcHoB1-Me5QgxGekg"
+         },
+         {
+          "t": "vid",
+          "id": "1dSfeK1HUrMpCdkADs8NG2DQg-yGBmPlh"
+         }
+        ],
+        [
+         [
+          "Reel 1 on Instagram",
+          "https://www.instagram.com/p/DYq5CNVugEF/"
+         ],
+         [
+          "Reel 2 on Instagram",
+          "https://www.instagram.com/p/DbizAbXKrr7/"
+         ]
+        ]
+       ],
+       [
+        "Promo graphics",
+        [
+         "Sale posters and announcement graphics, such as the winter sale and weekend hours posts."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "1V3bU3CU6DKSca7M5ro9NMbae7cDKNR51"
+         },
+         {
+          "t": "img",
+          "id": "19er8JNmhH_lszjX19tRuVOocXrr87_Co"
+         },
+         {
+          "t": "img",
+          "id": "1GSWIYs656v9sypFS_2kZ_e8bWwLpGoJT"
+         },
+         {
+          "t": "img",
+          "id": "1eibiGABIaLB0x7vfW2eGAsoFABw7wLKe"
+         },
+         {
+          "t": "img",
+          "id": "1nNt8ofVm3xJkgNePU7ghEDDdvgqRaK61"
+         },
+         {
+          "t": "img",
+          "id": "16MOLeuR8x5-bmqqNQqgYfz93S88yASKB"
+         }
+        ],
+        []
+       ]
+      ]
+     }
+    },
     {
      "slug": "creator-reel-no-1",
      "title": "Creator reel no. 1",
@@ -748,6 +1523,75 @@
    "title": "Branding",
    "intro": "Logos and identity work that give small businesses a clear, consistent look.",
    "items": [
+    {
+     "slug": "case-study",
+     "title": "Case study: logos for INKN Paper and Reagan NY",
+     "media": [
+      {
+       "t": "img",
+       "id": "1RW2X0D1nI5jrefSjx8xh2hbEQdMpmYDD"
+      }
+     ],
+     "cover": {
+      "t": "img",
+      "id": "1RW2X0D1nI5jrefSjx8xh2hbEQdMpmYDD"
+     },
+     "desc": "Logo and brand artwork for two small businesses.",
+     "badge": "",
+     "links": [],
+     "case": {
+      "facts": [
+       [
+        "Clients",
+        "INKN Paper Printing Services, Reagan NY"
+       ],
+       [
+        "My role",
+        "Graphic designer"
+       ],
+       [
+        "Delivered",
+        "Logo versions in black and white (INKN Paper), brand artwork (Reagan NY)"
+       ]
+      ],
+      "sections": [
+       [
+        "INKN Paper Printing Services",
+        [
+         "For INKN Paper I made the logo in black and white versions, so it can sit on light and dark backgrounds."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "1RW2X0D1nI5jrefSjx8xh2hbEQdMpmYDD"
+         },
+         {
+          "t": "img",
+          "id": "1fsl6UJHt3GiXHglzNn0FIEW_t_9vCJEg"
+         },
+         {
+          "t": "img",
+          "id": "1zaiRqPM35O1DiVMnx4R5DVg6iJQr3OhN"
+         }
+        ],
+        []
+       ],
+       [
+        "Reagan NY",
+        [
+         "Brand artwork for Reagan NY."
+        ],
+        [
+         {
+          "t": "img",
+          "id": "1UVNygO5uJpFygOvluOWXZVAsW12IzJGd"
+         }
+        ],
+        []
+       ]
+      ]
+     }
+    },
     {
      "slug": "inkn-paper-printing-services",
      "title": "INKN Paper Printing Services",
