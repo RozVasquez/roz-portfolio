@@ -257,3 +257,7 @@
   .cr.ai li{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .cr.ai li:hover{background:var(--accent);border-color:var(--accent)}
   @media(max-width:560px){.cr{grid-template-columns:1fr;gap:6px}}
+
+  .nav nav a.on{color:var(--accent);border-bottom:1px solid var(--accent)}
+  .theme-reagan .nav nav a.on{color:#fff;border-bottom-color:#fff}
+  .bio p{font-size:1.35rem}

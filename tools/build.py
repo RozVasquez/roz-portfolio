@@ -14,6 +14,10 @@ THEMES={'inkn':('theme-inkn','<link href="https://fonts.googleapis.com/css2?fami
 def page(path,title,desc,body,theme=''):
     canon=SITE+path
     tcls,tfont=THEMES.get(theme,('',''))
+    cur='home' if path=='/' else 'work' if path.startswith('/work') else 'about' if path.startswith('/about') else ''
+    def na(key,href,label,extra=''):
+        return f'<a href="{href}"{" class=on aria-current=page" if cur==key else ""}{extra}>{label}</a>'
+    navhtml=na('home','/','Home')+na('work','/work','Work')+na('about','/about','About')+'<a href="/resume" target="_blank" rel="noopener">Resume</a>'+f'<a href="{MAIL}" target="_blank" rel="noopener noreferrer">Contact</a>'
     h=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,7 +37,7 @@ def page(path,title,desc,body,theme=''):
 <body class="{tcls}">
 <header class="nav"><div class="wrap">
   <a href="/" class="name">Roz Vasquez</a>
-  <nav class="mono"><a href="/work">Work</a><a href="/about">About</a><a href="/resume" target="_blank" rel="noopener">Resume</a><a href="{MAIL}" target="_blank" rel="noopener noreferrer">Contact</a></nav>
+  <nav class="mono">{navhtml}</nav>
 </div></header>
 {body}
 <footer><div class="wrap mono"><span>© <span id="yr"></span> Roz Vasquez</span><span class="fl"><a class="anim" href="/resume" target="_blank" rel="noopener">Resume</a><a class="anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></span></div></footer>
@@ -115,6 +119,17 @@ page('/','Roz Vasquez — Video Editor & Graphic Designer for B2B','Roz Vasquez 
 <section><div class="wrap">
   <div class="sec-head rv"><h2>Work</h2></div>
   {rows([cov(c) for c in CATS],["/work/"+c["slug"] for c in CATS])}
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head rv"><h2>About</h2></div>
+  <div class="about">
+    <div class="bio rv"><p>I’m Roz, a video editor and graphic designer based in Daet, Camarines Norte. I turn B2B products and services into clear, polished content: short-form videos and ads, social graphics, books and brand kits. My work has supported award-winning short films and brand campaigns.</p><p style="margin-top:18px"><a class="reel anim" href="/about">More about me</a></p></div>
+    <div class="chips">
+      <div class="cr"><span class="mono">What I do</span><ul><li>Video editing</li><li>Graphic design</li><li>Book design</li><li>Meta ads</li><li>Shopify</li></ul></div>
+      <div class="cr"><span class="mono">Tools</span><ul><li>DaVinci Resolve</li><li>Premiere Pro</li><li>Photoshop</li><li>Canva</li><li>Figma</li></ul></div>
+      <div class="cr ai"><span class="mono">AI tools</span><ul><li>ChatGPT</li><li>Seedream</li><li>ElevenLabs</li></ul></div>
+    </div>
+  </div>
 </div></section>
 </main>''')
 page('/work','Work — Roz Vasquez','Selected work and case studies by Roz Vasquez.',f'''<main>
