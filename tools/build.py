@@ -10,8 +10,10 @@ IMG=lambda i,w=900:f'https://lh3.googleusercontent.com/d/{i}=w{w}'
 THUMB=lambda i:f'https://drive.google.com/thumbnail?id={i}&sz=w800'
 mthumb=lambda m:THUMB(m['id']) if m['t']=='vid' else IMG(m['id'],600)
 for d in ['work','about']: shutil.rmtree(d,ignore_errors=True)
-def page(path,title,desc,body):
+THEMES={'inkn':('theme-inkn','<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">'),'reagan':('theme-reagan','<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">')}
+def page(path,title,desc,body,theme=''):
     canon=SITE+path
+    tcls,tfont=THEMES.get(theme,('',''))
     h=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,8 +28,9 @@ def page(path,title,desc,body):
 <meta property="og:type" content="website">
 {fonts}
 <link rel="stylesheet" href="/site.css">
+{tfont}
 </head>
-<body>
+<body class="{tcls}">
 <header class="nav"><div class="wrap">
   <a href="/" class="name">Roz Vasquez</a>
   <nav class="mono"><a href="/work">Work</a><a href="/about">About</a><a href="/resume" target="_blank" rel="noopener">Resume</a><a href="{MAIL}" target="_blank" rel="noopener noreferrer">Contact</a></nav>
@@ -52,6 +55,43 @@ def media_html(media,title,grid=False):
         out+=f'<div class="gallery{" grid4" if grid else ""}" data-ids=\''+json.dumps([m['id'] for m in imgs])+'\'>'+''.join(f'<figure class="rv"><img src="{IMG(m["id"],1400)}" alt="{esc(title)} {i+1}"></figure>' for i,m in enumerate(imgs))+'</div>'
     for i,m in enumerate(vids):
         out+=f'<div class="vid rv" data-vid="{m["id"]}" data-title="{esc(title)}{" "+str(i+1) if i else ""}"></div>'
+    return out
+def lum(hexs):
+    h=hexs.lstrip('#'); r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+    f=lambda c:c/12.92 if c<=.03928 else ((c+.055)/1.055)**2.4
+    return .2126*f(r)+.7152*f(g)+.0722*f(b)
+def kit_html(it,grid):
+    k=it['kit']
+    out='<dl class="facts-l rv">'+''.join(f'<div><dt class="mono">{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a,b in k['facts'])+'</dl>'
+    for b in k['blocks']:
+        t=b['type']; out+=f'<section class="cs kit"><h2 class="rv">{esc(b["h"])}</h2>'
+        for para in b.get('p',[]):
+            out+=f'<p class="rv">{esc(para)}</p>'
+        if t=='logos':
+            out+='<div class="kit-logos">'
+            for x in b['items']:
+                if x.get('bg'):
+                    out+=f'<figure class="rv"><div class="tile" style="background:{x["bg"]}"><img src="{IMG(x["id"],700)}" style="width:{x.get("scale",58)}%" alt="{esc(x["label"])}"></div><figcaption class="mono">{esc(x["label"])}</figcaption></figure>'
+                else:
+                    out+=f'<figure class="rv"><img src="{IMG(x["id"],900)}" alt="{esc(x["label"])}"><figcaption class="mono">{esc(x["label"])}</figcaption></figure>'
+            out+='</div>'
+        elif t=='swatches':
+            out+='<div class="kit-sw">'
+            for x in b['items']:
+                dark=lum(x['hex'])<.4; col='#fff' if dark else '#1c1a17'
+                out+=f'<div class="sw rv" style="background:{x["hex"]};color:{col}"><span class="mono">{esc(x["hex"])}</span><b>{esc(x["name"])}</b><small>{esc(x["role"])}</small>'+(f'<small class="mono">{esc(x["note"])}</small>' if x.get('note') else '')+'</div>'
+            out+='</div>'
+        elif t=='rows':
+            out+='<ul class="kit-rows">'+''.join(f'<li class="rv"><span class="mono">{esc(a)}</span><span>{esc(c)}</span></li>' for a,c in b['items'])+'</ul>'
+        elif t=='type':
+            out+='<div class="kit-type">'+''.join(f'<div class="rv"><span class="mono">{esc(x["role"])} · {esc(x["font"])}</span><div style="font-family:{x["css"]}">{esc(x["sample"])}</div><small>{esc(x["note"])}</small></div>' for x in b['items'])+'</div>'
+        elif t=='formats':
+            out+='<div class="kit-fmt">'+''.join(f'<figure class="rv"><div class="box" style="aspect-ratio:{x["w"]}/{x["h"]}"></div><figcaption><b>{esc(x["name"])}</b> <span class="mono">{x["w"]} × {x["h"]}</span><br>{esc(x["note"])}</figcaption></figure>' for x in b['items'])+'</div>'
+        elif t=='rules':
+            out+='<div class="kit-rules rv"><div><h3 class="mono">Do</h3><ul>'+''.join(f'<li>{esc(x)}</li>' for x in b['do'])+'</ul></div><div><h3 class="mono">Don’t</h3><ul>'+''.join(f'<li>{esc(x)}</li>' for x in b['dont'])+'</ul></div></div>'
+        elif t=='gallery':
+            out+=media_html([{'t':'img','id':i} for i in b['ids']],b['h'],True)
+        out+='</section>'
     return out
 def case_html(it,grid):
     c=it['case']
@@ -89,7 +129,7 @@ page('/about','About — Roz Vasquez','About Roz Vasquez: experience, awards, ed
 <section class="contact pad"><div class="wrap"><h2 class="rv">Have a product or service to explain? Let’s talk.</h2><a class="big anim rv" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></div></section>
 </main>''')
 for c in CATS:
-    items=c['items']; grid=c['slug']=='books'
+    items=c['items']; grid=c['slug']=='books'; th=c.get('theme','')
     since=f'<span class="badge-l">{esc(c["since"])}</span>' if c.get('since') else ''
     extra=''.join(f'<a class="reel anim" href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t,u in c.get('extra',[]))
     page('/work/'+c['slug'],f'{c["title"]} — Roz Vasquez',c['intro'],f'''<main>
@@ -99,10 +139,14 @@ for c in CATS:
   <p class="rv" style="margin-top:36px">{extra}</p>
   <div class="pager"><a href="/work" class="anim">← All work</a><span></span></div>
 </div></section>
-</main>''')
+</main>''',th)
     urls.append('/work/'+c['slug'])
     for n,it in enumerate(items):
-        body=case_html(it,grid) if it.get('case') else media_html(it['media'],it['title'],grid)
+        g4=grid or it.get('theme')=='inkn'
+        if it.get('case') and it.get('kit'):
+            body=case_html(it,g4)+'<div class="kit-divider"><h2 class="kit-title rv">Brand style kit</h2></div>'+kit_html(it,g4).split('</dl>',1)[1]
+        else:
+            body=kit_html(it,g4) if it.get('kit') else case_html(it,g4) if it.get('case') else media_html(it['media'],it['title'],g4)
         links='' if it.get('case') else ''.join(f'<a class="reel anim" href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t,u in it['links'])
         pv=items[n-1] if n>0 else None; nx=items[n+1] if n<len(items)-1 else None
         pvh=(f'<a href="/work/{c["slug"]}/{pv["slug"]}">← {esc(pv["title"])}</a>' if pv else f'<a href="/work/{c["slug"]}">← {esc(c["title"])}</a>')
@@ -111,12 +155,12 @@ for c in CATS:
         desc=f'<p class="rv">{esc(it["desc"])}</p>' if it['desc'] else ''
         page(f'/work/{c["slug"]}/{it["slug"]}',f'{it["title"]} — Roz Vasquez',it['desc'] or f'{it["title"]}, {c["title"]} by Roz Vasquez.',f'''<main>
 <div class="wrap page-head" style="padding-bottom:20px"><span class="crumb mono"><a href="/">Home</a> / <a href="/work">Work</a> / <a href="/work/{c["slug"]}">{esc(c["title"])}</a> / {esc(it["title"])}</span><h1 class="rv">{esc(it["title"])}</h1>{badge}{desc}</div>
-<section class="pad{" casepage" if it.get("case") else ""}" style="border-top:0;padding-top:30px"><div class="wrap">
+<section class="pad{" casepage" if (it.get("case") or it.get("kit")) else ""}" style="border-top:0;padding-top:30px"><div class="wrap">
   {body}
   <div class="links">{links}</div>
   <div class="pager">{pvh}{nxh}</div>
 </div></section>
-</main>''')
+</main>''',it.get('theme',th))
         urls.append(f'/work/{c["slug"]}/{it["slug"]}')
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 print(len(urls),'pages')

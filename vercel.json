@@ -9,6 +9,16 @@
   ],
   "redirects": [
     {
+      "source": "/work/branding/case-study",
+      "destination": "/work/branding",
+      "permanent": true
+    },
+    {
+      "source": "/work/branding/inkn-paper-printing-services",
+      "destination": "/work/branding/inkn-paper",
+      "permanent": true
+    },
+    {
       "source": "/category",
       "has": [
         {
