@@ -295,8 +295,9 @@
 
   .kit-fmt .box{position:relative;overflow:hidden}
   .kit-fmt .m-feed{background:#f1ede2}.kit-fmt .m-story{background:#f1ede2}.kit-fmt .m-sq{background:#cfd9ca}
-  .kit-fmt .lg{position:absolute;left:50%;top:50%;width:92%;transform:translate(-50%,-50%)}
-  .kit-fmt .m-story .lg{width:110%}
+  .kit-fmt .lg{position:absolute;left:50%;top:50%;width:68%;transform:translate(-50%,-50%)}
+  .kit-fmt .m-story .lg{width:76%}
   .kit-fmt .m-story::before,.kit-fmt .m-story::after{content:"";position:absolute;left:12%;right:12%;height:2px;background:#015e1d}
   .kit-fmt .m-story::before{top:9%}.kit-fmt .m-story::after{bottom:9%}
-  .kit-fmt .m-sq .lg{left:auto;top:auto;right:-14%;bottom:-14%;width:78%;transform:none}
+  .kit-fmt .m-sq .lg{left:auto;top:auto;right:8%;bottom:8%;width:42%;transform:none}
+  html[data-theme=dark] .sw{border-color:rgba(255,255,255,.2)}
