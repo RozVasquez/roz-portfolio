@@ -151,7 +151,8 @@ page('/','Roz Vasquez — Video Editor & Graphic Designer','Roz Vasquez — vide
       <p>Most days that means short-form edits, ads, social posts, and the occasional children’s book. I also color grade and do sound design, and my work on student films has won awards at provincial festivals.</p>
       <p>I run Meta ads and manage Shopify for a jewelry brand, so I care about what a piece of content actually does once it is out in the world.</p>
       <p>Want to make something together? Let me know.</p>
-      <p class="hi-l mono"><a class="anim" href="/resume" target="_blank" rel="noopener">Resume</a> · <a class="anim" href="https://www.linkedin.com/in/rozvasquez/" target="_blank" rel="noopener">LinkedIn</a> · <a class="anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a> · <a class="anim" href="/about">More about me</a></p>
+      <p class="hi-l mono"><a class="anim" href="/resume" target="_blank" rel="noopener">Resume</a> · <a class="anim" href="https://www.linkedin.com/in/rozvasquez/" target="_blank" rel="noopener">LinkedIn</a> · <a class="anim" href="{MAIL}" target="_blank" rel="noopener noreferrer">Email me</a></p>
+      <p><a class="cta" href="/about">More about me <span aria-hidden="true">→</span></a></p>
       <p class="hi-k mono">Tools: DaVinci Resolve · Premiere Pro · Photoshop · Canva · Figma</p>
     </div>
   </div>

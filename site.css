@@ -365,3 +365,10 @@
   .hi-h .rot .line{display:block}
   .hi-h .rot .tt,.hi-h .rot .cur{display:inline}
   @media(max-width:520px){.hero h1.hi-h{font-size:clamp(2rem,9vw,2.6rem)}}
+
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:11px 22px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transition:transform .3s var(--ease),box-shadow .3s}
+  .cta span{transition:transform .3s var(--ease)}
+  .cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(180,72,47,.35)}
+  .cta:hover span{transform:translateX(4px)}
+  .cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .hi-t .hi-l{margin-bottom:18px}
