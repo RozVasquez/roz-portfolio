@@ -404,3 +404,15 @@
     .hi-list li span{grid-column:1/-1;grid-row:2;display:block;color:var(--muted)}
   }
   @media(max-width:600px){.wrap,.page-head{padding-left:22px;padding-right:22px}}
+  @media(max-width:600px){
+    footer .wrap{flex-direction:column;gap:14px}
+    footer .fl{gap:20px;flex-wrap:wrap}
+    .pager{font-size:1.05rem;flex-wrap:wrap;padding:28px 0 60px}
+    .kit-sw{grid-template-columns:repeat(2,1fr);gap:10px}
+    .sw{min-height:130px;padding:14px}
+    .facts-l{grid-template-columns:1fr;gap:16px}
+    .page-head{padding-top:12vh}
+    body{font-size:17px}
+    .cs h2,.kit h2{font-size:clamp(1.5rem,6.5vw,1.9rem)}
+    .btn{padding:12px 22px}
+  }
