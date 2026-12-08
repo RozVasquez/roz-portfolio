@@ -416,3 +416,4 @@
     .cs h2,.kit h2{font-size:clamp(1.5rem,6.5vw,1.9rem)}
     .btn{padding:12px 22px}
   }
+  @media(max-width:600px){.bio p,.about .bio p,.hi-t p{font-size:1.12rem}}
