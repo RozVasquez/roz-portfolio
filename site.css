@@ -417,3 +417,13 @@
     .btn{padding:12px 22px}
   }
   @media(max-width:600px){.bio p,.about .bio p,.hi-t p{font-size:1.12rem}}
+
+  .lbn{display:contents}
+  .lb .pv,.lb .nx{font-size:2rem;line-height:1;font-family:var(--serif)}
+  @media(max-width:800px){
+    .lb{flex-direction:column;gap:14px;padding:56px 0 20px}
+    .lb img{max-width:94vw;max-height:calc(100vh - 150px)}
+    .lbn{display:flex;align-items:center;justify-content:space-between;width:min(94vw,360px)}
+    .lb .pv,.lb .nx{position:static;padding:8px 18px;border:1px solid var(--rule);border-radius:999px}
+    .lb .cnt{position:static;flex:1}
+  }

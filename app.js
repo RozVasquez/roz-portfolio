@@ -8,7 +8,7 @@ const el = (t, c, h) => { const e = document.createElement(t); if (c) e.classNam
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // ----- lightbox (images at natural aspect, never cropped) -----
-const lb = el('div', 'lb', '<button class="x mono">Close</button><button class="pv mono">Prev</button><img alt=""><button class="nx mono">Next</button><div class="cnt mono"></div>');
+const lb = el('div', 'lb', '<button class="x mono" aria-label="Close">Close</button><img alt=""><div class="lbn"><button class="pv" aria-label="Previous image">←</button><div class="cnt mono"></div><button class="nx" aria-label="Next image">→</button></div>');
 document.body.append(lb);
 const lbImg = lb.querySelector('img'), lbCnt = lb.querySelector('.cnt');
 let set = [], at = 0;
